@@ -10,19 +10,16 @@ import com.northfield.winde6b.domain.AviationMath
 import com.northfield.winde6b.domain.DecodedMetarTaf
 import com.northfield.winde6b.domain.FlightCategory
 import com.northfield.winde6b.domain.MetarTafParser
-import java.util.Locale
-import kotlin.math.abs
-import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 @Serializable
-data class OralQuestionItem(
-    val question: String,
-    val expectedBriefAnswer: String,
-)
+data class OralQuestionItem(val question: String, val expectedBriefAnswer: String)
 
 @Serializable
 data class AiBriefingPayload(
@@ -34,10 +31,7 @@ data class AiBriefingPayload(
     val checkrideOralPrompts: List<OralQuestionItem>,
 )
 
-data class BriefingResult(
-    val payload: AiBriefingPayload,
-    val sourceLabel: String,
-)
+data class BriefingResult(val payload: AiBriefingPayload, val sourceLabel: String)
 
 class PreFlightAiBriefingService(private val context: Context) {
 
@@ -137,7 +131,7 @@ class PreFlightAiBriefingService(private val context: Context) {
             decoded.ceilingAglFt?.let { append(" • Ceiling $it ft AGL") }
             append(" • Vis ${decoded.visibilityDisplay}")
             if (spread != null && spread <= 3) {
-                append(" • Narrow T/Td spread (${spread}°C): fog/mist formation likely.")
+                append(" • Narrow T/Td spread ($spread°C): fog/mist formation likely.")
             }
         }
 
@@ -191,7 +185,7 @@ class PreFlightAiBriefingService(private val context: Context) {
             decoded.weatherPhenomena.any { it.contains("FZ") } ->
                 "HIGH: Freezing precipitation reported ($wxTokens). Avoid flight in visible moisture."
             tempC != null && tempC <= 2 && (hasMoisture || decoded.ceilingAglFt != null) ->
-                "MODERATE: Surface temp ${tempC}°C with clouds/moisture indicates " +
+                "MODERATE: Surface temp $tempC°C with clouds/moisture indicates " +
                     "low freezing level and structural icing risk."
             else ->
                 "LOW: Surface temp ${tempC ?: "--"}°C; monitor freezing level " +

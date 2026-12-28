@@ -34,8 +34,6 @@ import com.northfield.winde6b.domain.MetarTafParser
 import com.northfield.winde6b.domain.WindTriangleInput
 import com.northfield.winde6b.domain.WindTriangleResult
 import com.northfield.winde6b.widget.WindE6BGlanceWidget
-import java.util.UUID
-import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -46,6 +44,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.util.UUID
+import kotlin.math.roundToInt
 
 enum class CockpitBay {
     E6B_WIND,
