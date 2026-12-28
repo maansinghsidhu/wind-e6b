@@ -289,7 +289,8 @@ fun MetarTafScreen(
                     )
                     decoded.tafPeriods.forEach { period ->
                         Text(
-                            text = "${period.indicator}: ${period.windSummary ?: "--"} • ${period.visibilityText ?: "--"}",
+                            text = "${period.indicator}: ${period.windSummary ?: "--"} • " +
+                                (period.visibilityText ?: "--"),
                             style = TelemetryTextStyle,
                             color = MaterialTheme.colorScheme.onSurface,
                         )

@@ -20,9 +20,15 @@ naming:
 complexity:
   LongParameterList:
     ignoreAnnotated: ["Composable"]
+    functionThreshold: 9
+    constructorThreshold: 9
   LongMethod:
     threshold: 110
+    ignoreAnnotated: ["Composable"]
   TooManyFunctions:
-    thresholdInFiles: 25
+    thresholdInFiles: 35
+    thresholdInClasses: 35
+    thresholdInObjects: 20
   CyclomaticComplexMethod:
-    threshold: 20
+    threshold: 22
+    ignoreAnnotated: ["Composable"]

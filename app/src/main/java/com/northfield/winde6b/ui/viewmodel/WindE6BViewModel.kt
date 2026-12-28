@@ -546,7 +546,8 @@ class WindE6BViewModel(
                 }
                 localDraftState.update {
                     it.copy(
-                        bannerMessage = "Imported ${bundle.aircraftProfiles.size} profiles & ${bundle.navlogLegs.size} legs",
+                        bannerMessage = "Imported ${bundle.aircraftProfiles.size} profiles, " +
+                            "${bundle.navlogLegs.size} legs",
                     )
                 }
             }.onFailure { err ->

@@ -5,6 +5,7 @@ import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -240,7 +241,7 @@ object AviationMath {
         val ias = indicatedAirspeedKt.coerceAtLeast(0.0)
         // Standard pressure ratio delta and temperature ratio theta
         val paClamped = pressureAltFt.coerceIn(-2000.0, 45000.0)
-        val pressureRatio = kotlin.math.pow(1.0 - 6.8755856e-6 * paClamped, 5.2558797)
+        val pressureRatio = (1.0 - 6.8755856e-6 * paClamped).pow(5.2558797)
         val tempKelvin = (oatCelsius + 273.15).coerceAtLeast(180.0)
         val stdTempKelvin = 288.15
         val densityRatio = (pressureRatio * stdTempKelvin) / tempKelvin

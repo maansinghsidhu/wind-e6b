@@ -10,6 +10,7 @@ import com.northfield.winde6b.domain.AviationMath
 import com.northfield.winde6b.domain.DecodedMetarTaf
 import com.northfield.winde6b.domain.FlightCategory
 import com.northfield.winde6b.domain.MetarTafParser
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -114,33 +115,13 @@ class PreFlightAiBriefingService(private val context: Context) {
             null
         }
 
+        val rwyStr = runwayNumber.toString().padStart(2, '0')
+        val freezingLevelRisk = buildIcingCallout(decoded, oat, routeSummary)
+        val crosswindCallout = buildCrosswindCallout(xwindResult, runwayNumber, rwyStr)
         val spread = if (decoded.temperatureC != null && decoded.dewpointC != null) {
             decoded.temperatureC - decoded.dewpointC
         } else {
             null
-        }
-
-        val hasPrecipOrMoisture = decoded.weatherPhenomena.any {
-            it.contains("RA") || it.contains("DZ") || it.contains("SN") || it.contains("FZ") ||
-                it.contains("FG") || it.contains("BR")
-        }
-        val freezingLevelRisk = when {
-            decoded.weatherPhenomena.any { it.contains("FZ") } ->
-                "HIGH: Freezing precipitation reported (${decoded.weatherPhenomena.joinToString(" ")}). Avoid flight in visible moisture."
-            decoded.temperatureC != null && decoded.temperatureC <= 2 &&
-                (hasPrecipOrMoisture || decoded.ceilingAglFt != null) ->
-                "MODERATE: Surface temp ${decoded.temperatureC}°C with clouds/moisture indicates low freezing level and structural icing risk."
-            else ->
-                "LOW: Surface temp ${decoded.temperatureC ?: "--"}°C; monitor freezing level (~${((oat / 2.0) * 1000).roundToInt()} ft AGL) along $routeSummary."
-        }
-
-        val crosswindCallout = if (xwindResult != null) {
-            val side = if (xwindResult.crosswindFromRight) "right" else "left"
-            val gustNote = xwindResult.gustCrosswindKt?.let { " (gusts ${abs(it).roundToInt()} kt)" } ?: ""
-            val flow = if (xwindResult.isTailwind) "TAILWIND ${abs(xwindResult.headwindKt).roundToInt()} kt" else "Headwind ${xwindResult.headwindKt.roundToInt()} kt"
-            "RWY ${runwayNumber.toString().padStart(2, '0')}: ${abs(xwindResult.crosswindKt).roundToInt()} kt from $side$gustNote, $flow [${xwindResult.advisory.name}]."
-        } else {
-            "Surface wind light/variable; verify windsock and AWOS before takeoff on RWY ${runwayNumber.toString().padStart(2, '0')}."
         }
 
         val overallRisk = when {
@@ -160,22 +141,28 @@ class PreFlightAiBriefingService(private val context: Context) {
             }
         }
 
+        val takeoffFactorFmt = String.format(Locale.US, "%.2f", daResult.takeoffDistanceFactor)
+        val isaSign = if (daResult.isaDeviationCelsius >= 0) "+" else ""
         val daCallout = "PA ${daResult.pressureAltitudeFt} ft • DA ${daResult.densityAltitudeFt} ft " +
-            "(ISA ${if (daResult.isaDeviationCelsius >= 0) "+" else ""}${daResult.isaDeviationCelsius.roundToInt()}°C) • " +
-            "Est. takeoff roll ${String.format("%.2f", daResult.takeoffDistanceFactor)}x sea-level."
+            "(ISA $isaSign${daResult.isaDeviationCelsius.roundToInt()}°C) • " +
+            "Est. takeoff roll ${takeoffFactorFmt}x sea-level."
 
         val oralQuestions = listOf(
             OralQuestionItem(
-                question = "With ${decoded.stationId} DA at ${daResult.densityAltitudeFt} ft, how do you adjust climb & mixture?",
-                expectedBriefAnswer = "Lean for max RPM/best power on high-DA runways per POH, expect longer ground roll (${String.format("%.2f", daResult.takeoffDistanceFactor)}x), and lower TAS-corrected true climb gradient.",
+                question = "With ${decoded.stationId} DA at ${daResult.densityAltitudeFt} ft, " +
+                    "how do you adjust climb & mixture?",
+                expectedBriefAnswer = "Lean for max RPM/best power on high-DA runways per POH, " +
+                    "expect longer ground roll (${takeoffFactorFmt}x), and lower TAS-corrected climb gradient.",
             ),
             OralQuestionItem(
                 question = "What defines ${decoded.flightCategory.name} minimums and which alternate rules apply?",
-                expectedBriefAnswer = "VFR: >3000 ft & >5 SM; MVFR: 1000-3000 ft or 3-5 SM; IFR: 500-<1000 ft or 1-<3 SM; LIFR: <500 ft or <1 SM (1-2-3 IFR alternate rule).",
+                expectedBriefAnswer = "VFR: >3000 ft & >5 SM; MVFR: 1000-3000 ft or 3-5 SM; " +
+                    "IFR: 500-<1000 ft or 1-<3 SM; LIFR: <500 ft or <1 SM (1-2-3 IFR alternate rule).",
             ),
             OralQuestionItem(
-                question = "How does wind shear or crosswind gusts on RWY ${runwayNumber.toString().padStart(2, '0')} change approach speed?",
-                expectedBriefAnswer = "Add half the gust factor to Vref/final approach speed, hold crab or wing-low into the wind, and verify POH max demonstrated crosswind.",
+                question = "How do crosswind gusts on RWY $rwyStr change approach speed?",
+                expectedBriefAnswer = "Add half the gust factor to Vref/final approach speed, " +
+                    "hold crab or wing-low into the wind, and verify POH max demonstrated crosswind.",
             ),
         )
 
@@ -187,6 +174,49 @@ class PreFlightAiBriefingService(private val context: Context) {
             densityAltitudeCallout = daCallout,
             checkrideOralPrompts = oralQuestions,
         )
+    }
+
+    private fun buildIcingCallout(
+        decoded: DecodedMetarTaf,
+        oat: Double,
+        routeSummary: String,
+    ): String {
+        val hasMoisture = decoded.weatherPhenomena.any {
+            it.contains("RA") || it.contains("DZ") || it.contains("SN") ||
+                it.contains("FZ") || it.contains("FG") || it.contains("BR")
+        }
+        val wxTokens = decoded.weatherPhenomena.joinToString(" ")
+        val tempC = decoded.temperatureC
+        return when {
+            decoded.weatherPhenomena.any { it.contains("FZ") } ->
+                "HIGH: Freezing precipitation reported ($wxTokens). Avoid flight in visible moisture."
+            tempC != null && tempC <= 2 && (hasMoisture || decoded.ceilingAglFt != null) ->
+                "MODERATE: Surface temp ${tempC}°C with clouds/moisture indicates " +
+                    "low freezing level and structural icing risk."
+            else ->
+                "LOW: Surface temp ${tempC ?: "--"}°C; monitor freezing level " +
+                    "(~${((oat / 2.0) * 1000).roundToInt()} ft AGL) along $routeSummary."
+        }
+    }
+
+    private fun buildCrosswindCallout(
+        xwindResult: com.northfield.winde6b.domain.CrosswindResult?,
+        runwayNumber: Int,
+        rwyStr: String,
+    ): String {
+        if (xwindResult == null) {
+            return "Surface wind light/variable; verify windsock and AWOS before takeoff on RWY $rwyStr."
+        }
+        val side = if (xwindResult.crosswindFromRight) "right" else "left"
+        val gustNote = xwindResult.gustCrosswindKt?.let { " (gusts ${abs(it).roundToInt()} kt)" } ?: ""
+        val flow = if (xwindResult.isTailwind) {
+            "TAILWIND ${abs(xwindResult.headwindKt).roundToInt()} kt"
+        } else {
+            "Headwind ${xwindResult.headwindKt.roundToInt()} kt"
+        }
+        return "RWY $rwyStr (${runwayNumber * 10}°): " +
+            "${abs(xwindResult.crosswindKt).roundToInt()} kt from $side$gustNote, " +
+            "$flow [${xwindResult.advisory.name}]."
     }
 
     private fun buildPrompt(

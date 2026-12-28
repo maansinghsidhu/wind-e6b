@@ -65,9 +65,30 @@ object MetarTafParser {
     private val VIS_WHOLE_REGEX = Regex("^(P)?(\\d+)SM$")
     private val VIS_METRIC_REGEX = Regex("^(\\d{4})$")
     private val WX_REGEX = Regex(
-        "^(?:\\+|-|VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)+$",
+        "^(?:\\+|-|VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|" +
+            "BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)+$",
     )
     private val TAF_SPLIT_REGEX = Regex("(?=\\b(?:FM\\d{6}|TEMPO|BECMG|PROB\\d{2})\\b)")
+
+    private class ParseAccumulator(
+        var reportType: String = "METAR",
+        var stationId: String = "----",
+        var obsTime: String = "--",
+        var isAuto: Boolean = false,
+        var windDir: Int? = null,
+        var windVar: Boolean = false,
+        var windSpeedKt: Int? = null,
+        var windGustKt: Int? = null,
+        var windSector: String? = null,
+        var visSm: Double? = null,
+        var visDisplay: String = "--",
+        val wxList: MutableList<String> = mutableListOf(),
+        val clouds: MutableList<CloudLayer> = mutableListOf(),
+        var tempC: Int? = null,
+        var dewC: Int? = null,
+        var altInHg: Double? = null,
+        var altHpa: Int? = null,
+    )
 
     fun parse(rawInput: String): DecodedMetarTaf {
         val cleaned = rawInput
@@ -92,135 +113,18 @@ object MetarTafParser {
         }
         val headerTokens = (tafChunks.firstOrNull() ?: mainBody).split(" ").filter { it.isNotEmpty() }
 
-        var idx = 0
-        var reportType = "METAR"
-        if (idx < headerTokens.size && headerTokens[idx] in setOf("METAR", "SPECI", "TAF")) {
-            reportType = headerTokens[idx]
-            idx++
-            if (reportType == "TAF" && idx < headerTokens.size && headerTokens[idx] in setOf("AMD", "COR")) {
-                idx++
-            }
-        }
-
-        var stationId = "----"
-        if (idx < headerTokens.size && STATION_REGEX.matches(headerTokens[idx])) {
-            stationId = headerTokens[idx]
-            idx++
-        }
-
-        var obsTime = "--"
-        if (idx < headerTokens.size && TIME_REGEX.matches(headerTokens[idx])) {
-            obsTime = headerTokens[idx]
-            idx++
-        }
-
-        var isAuto = false
-        var windDir: Int? = null
-        var windVar = false
-        var windSpeedKt: Int? = null
-        var windGustKt: Int? = null
-        var windSector: String? = null
-        var visSm: Double? = null
-        var visDisplay = "--"
-        val wxList = mutableListOf<String>()
-        val clouds = mutableListOf<CloudLayer>()
-        var tempC: Int? = null
-        var dewC: Int? = null
-        var altInHg: Double? = null
-        var altHpa: Int? = null
-
+        val acc = ParseAccumulator()
+        var idx = parseHeaderTokens(headerTokens, acc)
         while (idx < headerTokens.size) {
-            val tok = headerTokens[idx]
-            when {
-                tok == "AUTO" -> isAuto = true
-                tok == "COR" -> Unit
-                Regex("^\\d{4}/\\d{4}$").matches(tok) -> {
-                    if (obsTime == "--") obsTime = tok
-                }
-                WIND_REGEX.matches(tok) -> {
-                    val m = WIND_REGEX.matchEntire(tok)!!.groupValues
-                    if (m[1] == "VRB") {
-                        windVar = true
-                    } else {
-                        windDir = m[1].toIntOrNull()
-                    }
-                    val factor = if (m[4] == "MPS") 1.94384 else 1.0
-                    windSpeedKt = m[2].toIntOrNull()?.let { (it * factor).roundToInt() }
-                    windGustKt = m[3].takeIf { it.isNotEmpty() }?.toIntOrNull()?.let { (it * factor).roundToInt() }
-                }
-                VAR_WIND_REGEX.matches(tok) -> windSector = tok
-                tok == "CAVOK" -> {
-                    visSm = 10.0
-                    visDisplay = "CAVOK (>10 km)"
-                    clouds.add(CloudLayer("CAVOK", null))
-                }
-                tok.matches(Regex("^\\d+$")) && idx + 1 < headerTokens.size &&
-                    VIS_FRACTION_REGEX.matches(headerTokens[idx + 1]) -> {
-                    val whole = tok.toDoubleOrNull() ?: 0.0
-                    val nextTok = headerTokens[idx + 1]
-                    val fm = VIS_FRACTION_REGEX.matchEntire(nextTok)!!.groupValues
-                    val num = fm[2].toDoubleOrNull() ?: 0.0
-                    val den = fm[3].toDoubleOrNull()?.takeIf { it > 0.0 } ?: 1.0
-                    visSm = whole + (num / den)
-                    visDisplay = "$tok $nextTok"
-                    idx++
-                }
-                VIS_FRACTION_REGEX.matches(tok) -> {
-                    val fm = VIS_FRACTION_REGEX.matchEntire(tok)!!.groupValues
-                    val num = fm[2].toDoubleOrNull() ?: 0.0
-                    val den = fm[3].toDoubleOrNull()?.takeIf { it > 0.0 } ?: 1.0
-                    visSm = num / den
-                    visDisplay = tok
-                }
-                VIS_WHOLE_REGEX.matches(tok) -> {
-                    val wm = VIS_WHOLE_REGEX.matchEntire(tok)!!.groupValues
-                    visSm = wm[2].toDoubleOrNull()
-                    visDisplay = tok
-                }
-                VIS_METRIC_REGEX.matches(tok) && visSm == null && !tok.startsWith("20") -> {
-                    val meters = tok.toDoubleOrNull()
-                    if (meters != null) {
-                        visSm = meters / 1609.34
-                        visDisplay = if (meters >= 9999.0) "10+ km" else "${meters.roundToInt()} m"
-                    }
-                }
-                CLEAR_SKY_REGEX.matches(tok) -> clouds.add(CloudLayer(tok, null))
-                CLOUD_REGEX.matches(tok) -> {
-                    val cm = CLOUD_REGEX.matchEntire(tok)!!.groupValues
-                    val base = cm[2].toIntOrNull()?.times(100)
-                    val mod = cm[3].takeIf { it.isNotEmpty() }
-                    clouds.add(CloudLayer(cm[1], base, mod))
-                }
-                TEMP_DEW_REGEX.matches(tok) -> {
-                    val tm = TEMP_DEW_REGEX.matchEntire(tok)!!.groupValues
-                    tempC = parseSignedAviationTemp(tm[1])
-                    dewC = tm[2].takeIf { it.isNotEmpty() }?.let { parseSignedAviationTemp(it) }
-                }
-                ALTIMETER_INHG_REGEX.matches(tok) -> {
-                    val raw = ALTIMETER_INHG_REGEX.matchEntire(tok)!!.groupValues[1].toIntOrNull()
-                    if (raw != null) {
-                        altInHg = raw / 100.0
-                        altHpa = AviationMath.inHgToHpa(altInHg).roundToInt()
-                    }
-                }
-                ALTIMETER_HPA_REGEX.matches(tok) -> {
-                    val raw = ALTIMETER_HPA_REGEX.matchEntire(tok)!!.groupValues[1].toIntOrNull()
-                    if (raw != null) {
-                        altHpa = raw
-                        altInHg = AviationMath.hpaToInHg(raw.toDouble())
-                    }
-                }
-                WX_REGEX.matches(tok) -> wxList.add(tok)
-            }
-            idx++
+            idx += parseBodyToken(headerTokens, idx, acc)
         }
 
-        val ceiling = clouds
+        val ceiling = acc.clouds
             .filter { it.coverage in setOf("BKN", "OVC", "VV") && it.baseAglFt != null }
             .mapNotNull { it.baseAglFt }
             .minOrNull()
 
-        val category = classifyFlightCategory(ceiling, visSm)
+        val category = classifyFlightCategory(ceiling, acc.visSm)
         val tafPeriods = if (tafChunks.size > 1) {
             tafChunks.drop(1).map { parseTafPeriod(it) }
         } else {
@@ -229,28 +133,158 @@ object MetarTafParser {
 
         return DecodedMetarTaf(
             rawText = cleaned,
-            reportType = reportType,
-            stationId = stationId,
-            observationTimeUtc = obsTime,
-            isAutomated = isAuto,
-            windDirectionDeg = windDir,
-            isWindVariable = windVar,
-            windSpeedKt = windSpeedKt,
-            windGustKt = windGustKt,
-            windVariableSector = windSector,
-            visibilitySm = visSm,
-            visibilityDisplay = visDisplay,
-            weatherPhenomena = wxList,
-            cloudLayers = clouds,
+            reportType = acc.reportType,
+            stationId = acc.stationId,
+            observationTimeUtc = acc.obsTime,
+            isAutomated = acc.isAuto,
+            windDirectionDeg = acc.windDir,
+            isWindVariable = acc.windVar,
+            windSpeedKt = acc.windSpeedKt,
+            windGustKt = acc.windGustKt,
+            windVariableSector = acc.windSector,
+            visibilitySm = acc.visSm,
+            visibilityDisplay = acc.visDisplay,
+            weatherPhenomena = acc.wxList,
+            cloudLayers = acc.clouds,
             ceilingAglFt = ceiling,
-            temperatureC = tempC,
-            dewpointC = dewC,
-            altimeterInHg = altInHg,
-            altimeterHpa = altHpa,
+            temperatureC = acc.tempC,
+            dewpointC = acc.dewC,
+            altimeterInHg = acc.altInHg,
+            altimeterHpa = acc.altHpa,
             flightCategory = category,
             remarks = remarks,
             tafPeriods = tafPeriods,
         )
+    }
+
+    private fun parseHeaderTokens(tokens: List<String>, acc: ParseAccumulator): Int {
+        var idx = 0
+        if (idx < tokens.size && tokens[idx] in setOf("METAR", "SPECI", "TAF")) {
+            acc.reportType = tokens[idx]
+            idx++
+            if (acc.reportType == "TAF" && idx < tokens.size && tokens[idx] in setOf("AMD", "COR")) {
+                idx++
+            }
+        }
+        if (idx < tokens.size && STATION_REGEX.matches(tokens[idx])) {
+            acc.stationId = tokens[idx]
+            idx++
+        }
+        if (idx < tokens.size && TIME_REGEX.matches(tokens[idx])) {
+            acc.obsTime = tokens[idx]
+            idx++
+        }
+        return idx
+    }
+
+    private fun parseBodyToken(tokens: List<String>, idx: Int, acc: ParseAccumulator): Int {
+        val tok = tokens[idx]
+        if (tok == "AUTO") {
+            acc.isAuto = true
+            return 1
+        }
+        if (tok == "COR") return 1
+        if (Regex("^\\d{4}/\\d{4}$").matches(tok)) {
+            if (acc.obsTime == "--") acc.obsTime = tok
+            return 1
+        }
+        if (WIND_REGEX.matches(tok)) {
+            parseWindToken(tok, acc)
+            return 1
+        }
+        if (VAR_WIND_REGEX.matches(tok)) {
+            acc.windSector = tok
+            return 1
+        }
+        if (tok == "CAVOK") {
+            acc.visSm = 10.0
+            acc.visDisplay = "CAVOK (>10 km)"
+            acc.clouds.add(CloudLayer("CAVOK", null))
+            return 1
+        }
+        val visConsumed = parseVisibilityToken(tokens, idx, acc)
+        if (visConsumed > 0) return visConsumed
+        parseSkyOrConditionToken(tok, acc)
+        return 1
+    }
+
+    private fun parseWindToken(tok: String, acc: ParseAccumulator) {
+        val m = WIND_REGEX.matchEntire(tok)!!.groupValues
+        if (m[1] == "VRB") {
+            acc.windVar = true
+        } else {
+            acc.windDir = m[1].toIntOrNull()
+        }
+        val factor = if (m[4] == "MPS") 1.94384 else 1.0
+        acc.windSpeedKt = m[2].toIntOrNull()?.let { (it * factor).roundToInt() }
+        acc.windGustKt = m[3].takeIf { it.isNotEmpty() }?.toIntOrNull()?.let { (it * factor).roundToInt() }
+    }
+
+    private fun parseVisibilityToken(tokens: List<String>, idx: Int, acc: ParseAccumulator): Int {
+        val tok = tokens[idx]
+        if (tok.matches(Regex("^\\d+$")) && idx + 1 < tokens.size &&
+            VIS_FRACTION_REGEX.matches(tokens[idx + 1])
+        ) {
+            val whole = tok.toDoubleOrNull() ?: 0.0
+            val nextTok = tokens[idx + 1]
+            acc.visSm = whole + parseFractionSm(nextTok)
+            acc.visDisplay = "$tok $nextTok"
+            return 2
+        }
+        if (VIS_FRACTION_REGEX.matches(tok)) {
+            acc.visSm = parseFractionSm(tok)
+            acc.visDisplay = tok
+            return 1
+        }
+        if (VIS_WHOLE_REGEX.matches(tok)) {
+            val wm = VIS_WHOLE_REGEX.matchEntire(tok)!!.groupValues
+            acc.visSm = wm[2].toDoubleOrNull()
+            acc.visDisplay = tok
+            return 1
+        }
+        if (VIS_METRIC_REGEX.matches(tok) && acc.visSm == null && !tok.startsWith("20")) {
+            val meters = tok.toDoubleOrNull() ?: return 0
+            acc.visSm = meters / 1609.34
+            acc.visDisplay = if (meters >= 9999.0) "10+ km" else "${meters.roundToInt()} m"
+            return 1
+        }
+        return 0
+    }
+
+    private fun parseFractionSm(tok: String): Double {
+        val fm = VIS_FRACTION_REGEX.matchEntire(tok)!!.groupValues
+        val num = fm[2].toDoubleOrNull() ?: 0.0
+        val den = fm[3].toDoubleOrNull()?.takeIf { it > 0.0 } ?: 1.0
+        return num / den
+    }
+
+    private fun parseSkyOrConditionToken(tok: String, acc: ParseAccumulator) {
+        when {
+            CLEAR_SKY_REGEX.matches(tok) -> acc.clouds.add(CloudLayer(tok, null))
+            CLOUD_REGEX.matches(tok) -> {
+                val cm = CLOUD_REGEX.matchEntire(tok)!!.groupValues
+                val base = cm[2].toIntOrNull()?.times(100)
+                val mod = cm[3].takeIf { it.isNotEmpty() }
+                acc.clouds.add(CloudLayer(cm[1], base, mod))
+            }
+            TEMP_DEW_REGEX.matches(tok) -> {
+                val tm = TEMP_DEW_REGEX.matchEntire(tok)!!.groupValues
+                acc.tempC = parseSignedAviationTemp(tm[1])
+                acc.dewC = tm[2].takeIf { it.isNotEmpty() }?.let { parseSignedAviationTemp(it) }
+            }
+            ALTIMETER_INHG_REGEX.matches(tok) -> {
+                val raw = ALTIMETER_INHG_REGEX.matchEntire(tok)!!.groupValues[1].toIntOrNull() ?: return
+                val inHg = raw / 100.0
+                acc.altInHg = inHg
+                acc.altHpa = AviationMath.inHgToHpa(inHg).roundToInt()
+            }
+            ALTIMETER_HPA_REGEX.matches(tok) -> {
+                val raw = ALTIMETER_HPA_REGEX.matchEntire(tok)!!.groupValues[1].toIntOrNull() ?: return
+                acc.altHpa = raw
+                acc.altInHg = AviationMath.hpaToInHg(raw.toDouble())
+            }
+            WX_REGEX.matches(tok) -> acc.wxList.add(tok)
+        }
     }
 
     fun classifyFlightCategory(ceilingFt: Int?, visibilitySm: Double?): FlightCategory {

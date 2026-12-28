@@ -95,6 +95,7 @@ class CloudSyncRepository(
             auth.signInWithCredential(firebaseCred).await()
             refreshAuthState()
             syncNow().getOrThrow()
+            Unit
         }.onFailure { err ->
             _state.value = _state.value.copy(errorMessage = err.message ?: "Sign-in failed")
         }
@@ -119,130 +120,8 @@ class CloudSyncRepository(
             val uid = auth.currentUser?.uid ?: error("Sign in to sync across devices.")
             val db = FirebaseFirestore.getInstance(FirebaseApp.getInstance(), BuildConfig.FIRESTORE_DATABASE_ID)
 
-            val profiles = aircraftDao.getAll()
-            val legs = navlogDao.getAll()
-            val metars = metarDao.getRecent()
-
-            var syncedCount = 0
-            profiles.forEach { profile ->
-                db.collection("users").document(uid)
-                    .collection("records").document("aircraft_profiles")
-                    .collection("items").document(profile.id)
-                    .set(
-                        mapOf(
-                            "id" to profile.id,
-                            "name" to profile.name,
-                            "tailNumber" to profile.tailNumber,
-                            "cruiseTasKt" to profile.cruiseTasKt,
-                            "fuelBurnGph" to profile.fuelBurnGph,
-                            "climbRateFpm" to profile.climbRateFpm,
-                            "maxCrosswindKt" to profile.maxCrosswindKt,
-                            "emptyWeightLbs" to profile.emptyWeightLbs,
-                            "maxGrossWeightLbs" to profile.maxGrossWeightLbs,
-                            "isDefault" to profile.isDefault,
-                            "updatedAtEpochMs" to profile.updatedAtEpochMs,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-                syncedCount++
-            }
-
-            legs.forEach { leg ->
-                db.collection("users").document(uid)
-                    .collection("records").document("navlog_legs")
-                    .collection("items").document(leg.id)
-                    .set(
-                        mapOf(
-                            "id" to leg.id,
-                            "planName" to leg.planName,
-                            "legOrder" to leg.legOrder,
-                            "fromIdent" to leg.fromIdent,
-                            "toIdent" to leg.toIdent,
-                            "trueCourseDeg" to leg.trueCourseDeg,
-                            "distanceNm" to leg.distanceNm,
-                            "tasKt" to leg.tasKt,
-                            "windDirDeg" to leg.windDirDeg,
-                            "windSpeedKt" to leg.windSpeedKt,
-                            "magVarDeg" to leg.magVarDeg,
-                            "fuelBurnGph" to leg.fuelBurnGph,
-                            "altitudeFt" to leg.altitudeFt,
-                            "oatCelsius" to leg.oatCelsius,
-                            "updatedAtEpochMs" to leg.updatedAtEpochMs,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-                syncedCount++
-            }
-
-            metars.take(5).forEach { metar ->
-                db.collection("users").document(uid)
-                    .collection("records").document("decoded_briefings")
-                    .collection("items").document(metar.id)
-                    .set(
-                        mapOf(
-                            "id" to metar.id,
-                            "stationId" to metar.stationId,
-                            "rawText" to metar.rawText,
-                            "flightCategory" to metar.flightCategory,
-                            "windSummary" to metar.windSummary,
-                            "altimeterInHg" to metar.altimeterInHg,
-                            "decodedAtEpochMs" to metar.decodedAtEpochMs,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-            }
-
-            // Pull remote legs & profiles created on other devices
-            val remoteProfiles = db.collection("users").document(uid)
-                .collection("records").document("aircraft_profiles")
-                .collection("items").get().await()
-            val pulledProfiles = remoteProfiles.documents.mapNotNull { doc ->
-                val name = doc.getString("name") ?: return@mapNotNull null
-                AircraftProfileEntity(
-                    id = doc.id,
-                    name = name,
-                    tailNumber = doc.getString("tailNumber") ?: "N172SP",
-                    cruiseTasKt = doc.getDouble("cruiseTasKt") ?: 115.0,
-                    fuelBurnGph = doc.getDouble("fuelBurnGph") ?: 9.2,
-                    climbRateFpm = (doc.getLong("climbRateFpm") ?: 700L).toInt(),
-                    maxCrosswindKt = (doc.getLong("maxCrosswindKt") ?: 15L).toInt(),
-                    emptyWeightLbs = (doc.getLong("emptyWeightLbs") ?: 1680L).toInt(),
-                    maxGrossWeightLbs = (doc.getLong("maxGrossWeightLbs") ?: 2550L).toInt(),
-                    isDefault = doc.getBoolean("isDefault") ?: false,
-                    updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
-                )
-            }
-            if (pulledProfiles.isNotEmpty()) {
-                aircraftDao.upsertAll(pulledProfiles)
-            }
-
-            val remoteLegs = db.collection("users").document(uid)
-                .collection("records").document("navlog_legs")
-                .collection("items").get().await()
-            val pulledLegs = remoteLegs.documents.mapNotNull { doc ->
-                val from = doc.getString("fromIdent") ?: return@mapNotNull null
-                val to = doc.getString("toIdent") ?: return@mapNotNull null
-                NavlogLegEntity(
-                    id = doc.id,
-                    planName = doc.getString("planName") ?: "XC Plan",
-                    legOrder = (doc.getLong("legOrder") ?: 1L).toInt(),
-                    fromIdent = from,
-                    toIdent = to,
-                    trueCourseDeg = doc.getDouble("trueCourseDeg") ?: 90.0,
-                    distanceNm = doc.getDouble("distanceNm") ?: 50.0,
-                    tasKt = doc.getDouble("tasKt") ?: 115.0,
-                    windDirDeg = doc.getDouble("windDirDeg") ?: 270.0,
-                    windSpeedKt = doc.getDouble("windSpeedKt") ?: 15.0,
-                    magVarDeg = doc.getDouble("magVarDeg") ?: 0.0,
-                    fuelBurnGph = doc.getDouble("fuelBurnGph") ?: 9.0,
-                    altitudeFt = (doc.getLong("altitudeFt") ?: 5500L).toInt(),
-                    oatCelsius = doc.getDouble("oatCelsius") ?: 10.0,
-                    updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
-                )
-            }
-            if (pulledLegs.isNotEmpty()) {
-                navlogDao.upsertAll(pulledLegs)
-            }
+            val syncedCount = pushLocalRecords(db, uid)
+            pullRemoteRecords(db, uid)
 
             _state.value = _state.value.copy(
                 isSyncing = false,
@@ -252,6 +131,134 @@ class CloudSyncRepository(
             syncedCount
         }.onFailure { err ->
             _state.value = _state.value.copy(
+                isSyncing = false,
+                errorMessage = err.message ?: "Sync failed",
+            )
+        }
+    }
+
+    private suspend fun pushLocalRecords(db: FirebaseFirestore, uid: String): Int {
+        var syncedCount = 0
+        aircraftDao.getAll().forEach { profile ->
+            db.collection("users").document(uid)
+                .collection("records").document("aircraft_profiles")
+                .collection("items").document(profile.id)
+                .set(profile.toMap(), SetOptions.merge())
+                .await()
+            syncedCount++
+        }
+        navlogDao.getAll().forEach { leg ->
+            db.collection("users").document(uid)
+                .collection("records").document("navlog_legs")
+                .collection("items").document(leg.id)
+                .set(leg.toMap(), SetOptions.merge())
+                .await()
+            syncedCount++
+        }
+        metarDao.getRecent().take(5).forEach { metar ->
+            db.collection("users").document(uid)
+                .collection("records").document("decoded_briefings")
+                .collection("items").document(metar.id)
+                .set(
+                    mapOf(
+                        "id" to metar.id,
+                        "stationId" to metar.stationId,
+                        "rawText" to metar.rawText,
+                        "flightCategory" to metar.flightCategory,
+                        "windSummary" to metar.windSummary,
+                        "altimeterInHg" to metar.altimeterInHg,
+                        "decodedAtEpochMs" to metar.decodedAtEpochMs,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+        }
+        return syncedCount
+    }
+
+    private suspend fun pullRemoteRecords(db: FirebaseFirestore, uid: String) {
+        val remoteProfiles = db.collection("users").document(uid)
+            .collection("records").document("aircraft_profiles")
+            .collection("items").get().await()
+        val pulledProfiles = remoteProfiles.documents.mapNotNull { doc ->
+            val name = doc.getString("name") ?: return@mapNotNull null
+            AircraftProfileEntity(
+                id = doc.id,
+                name = name,
+                tailNumber = doc.getString("tailNumber") ?: "N172SP",
+                cruiseTasKt = doc.getDouble("cruiseTasKt") ?: 115.0,
+                fuelBurnGph = doc.getDouble("fuelBurnGph") ?: 9.2,
+                climbRateFpm = (doc.getLong("climbRateFpm") ?: 700L).toInt(),
+                maxCrosswindKt = (doc.getLong("maxCrosswindKt") ?: 15L).toInt(),
+                emptyWeightLbs = (doc.getLong("emptyWeightLbs") ?: 1680L).toInt(),
+                maxGrossWeightLbs = (doc.getLong("maxGrossWeightLbs") ?: 2550L).toInt(),
+                isDefault = doc.getBoolean("isDefault") ?: false,
+                updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
+            )
+        }
+        if (pulledProfiles.isNotEmpty()) {
+            aircraftDao.upsertAll(pulledProfiles)
+        }
+
+        val remoteLegs = db.collection("users").document(uid)
+            .collection("records").document("navlog_legs")
+            .collection("items").get().await()
+        val pulledLegs = remoteLegs.documents.mapNotNull { doc ->
+            val from = doc.getString("fromIdent") ?: return@mapNotNull null
+            val to = doc.getString("toIdent") ?: return@mapNotNull null
+            NavlogLegEntity(
+                id = doc.id,
+                planName = doc.getString("planName") ?: "XC Plan",
+                legOrder = (doc.getLong("legOrder") ?: 1L).toInt(),
+                fromIdent = from,
+                toIdent = to,
+                trueCourseDeg = doc.getDouble("trueCourseDeg") ?: 90.0,
+                distanceNm = doc.getDouble("distanceNm") ?: 50.0,
+                tasKt = doc.getDouble("tasKt") ?: 115.0,
+                windDirDeg = doc.getDouble("windDirDeg") ?: 270.0,
+                windSpeedKt = doc.getDouble("windSpeedKt") ?: 15.0,
+                magVarDeg = doc.getDouble("magVarDeg") ?: 0.0,
+                fuelBurnGph = doc.getDouble("fuelBurnGph") ?: 9.0,
+                altitudeFt = (doc.getLong("altitudeFt") ?: 5500L).toInt(),
+                oatCelsius = doc.getDouble("oatCelsius") ?: 10.0,
+                updatedAtEpochMs = doc.getLong("updatedAtEpochMs") ?: System.currentTimeMillis(),
+            )
+        }
+        if (pulledLegs.isNotEmpty()) {
+            navlogDao.upsertAll(pulledLegs)
+        }
+    }
+
+    private fun AircraftProfileEntity.toMap(): Map<String, Any> = mapOf(
+        "id" to id,
+        "name" to name,
+        "tailNumber" to tailNumber,
+        "cruiseTasKt" to cruiseTasKt,
+        "fuelBurnGph" to fuelBurnGph,
+        "climbRateFpm" to climbRateFpm,
+        "maxCrosswindKt" to maxCrosswindKt,
+        "emptyWeightLbs" to emptyWeightLbs,
+        "maxGrossWeightLbs" to maxGrossWeightLbs,
+        "isDefault" to isDefault,
+        "updatedAtEpochMs" to updatedAtEpochMs,
+    )
+
+    private fun NavlogLegEntity.toMap(): Map<String, Any> = mapOf(
+        "id" to id,
+        "planName" to planName,
+        "legOrder" to legOrder,
+        "fromIdent" to fromIdent,
+        "toIdent" to toIdent,
+        "trueCourseDeg" to trueCourseDeg,
+        "distanceNm" to distanceNm,
+        "tasKt" to tasKt,
+        "windDirDeg" to windDirDeg,
+        "windSpeedKt" to windSpeedKt,
+        "magVarDeg" to magVarDeg,
+        "fuelBurnGph" to fuelBurnGph,
+        "altitudeFt" to altitudeFt,
+        "oatCelsius" to oatCelsius,
+        "updatedAtEpochMs" to updatedAtEpochMs,
+    )
                 isSyncing = false,
                 errorMessage = err.message ?: "Sync failed",
             )

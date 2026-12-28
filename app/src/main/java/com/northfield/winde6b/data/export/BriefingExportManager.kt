@@ -45,7 +45,10 @@ object BriefingExportManager {
         val sb = StringBuilder()
         sb.appendLine("WINDE6B CROSS-COUNTRY NAVLOG")
         aircraft?.let {
-            sb.appendLine("Aircraft: ${it.name} (${it.tailNumber}) • ${it.cruiseTasKt.roundToInt()} KTAS • ${it.fuelBurnGph} GPH")
+            sb.appendLine(
+                "Aircraft: ${it.name} (${it.tailNumber}) • " +
+                    "${it.cruiseTasKt.roundToInt()} KTAS • ${it.fuelBurnGph} GPH",
+            )
         }
         sb.appendLine("----------------------------------------")
         var totalNm = 0.0
@@ -83,7 +86,10 @@ object BriefingExportManager {
 
     fun buildSanitizedCsv(legs: List<NavlogLegEntity>): String {
         val header = CsvExportSanitizer.formatCsvRow(
-            listOf("Leg", "From", "To", "TC_deg", "TAS_kt", "Wind", "WCA_deg", "MH_deg", "GS_kt", "Dist_NM", "ETE_min", "Fuel_gal"),
+            listOf(
+                "Leg", "From", "To", "TC_deg", "TAS_kt", "Wind",
+                "WCA_deg", "MH_deg", "GS_kt", "Dist_NM", "ETE_min", "Fuel_gal",
+            ),
         )
         val rows = legs.mapIndexed { idx, leg ->
             val solved = AviationMath.solveWindTriangle(
@@ -170,7 +176,8 @@ object BriefingExportManager {
             }
             canvas.drawText("WINDE6B FLIGHT COMPUTER — CROSS-COUNTRY BRIEFING", 28f, 36f, titlePaint)
             val acLine = aircraft?.let {
-                "Aircraft: ${it.name} (${it.tailNumber}) | Cruise: ${it.cruiseTasKt.roundToInt()} KTAS | Burn: ${it.fuelBurnGph} GPH | Max X-Wind: ${it.maxCrosswindKt} kt"
+                "Aircraft: ${it.name} (${it.tailNumber}) | ${it.cruiseTasKt.roundToInt()} KTAS | " +
+                    "${it.fuelBurnGph} GPH | Max XW: ${it.maxCrosswindKt} kt"
             } ?: "Aircraft: Default Profile"
             canvas.drawText(acLine, 28f, 60f, subPaint)
 
@@ -245,7 +252,7 @@ object BriefingExportManager {
                 textSize = 8.5f
             }
             canvas.drawText(
-                "Supplemental planning reference only. Verify all calculations against official aircraft POH and FAA weather briefings.",
+                "Supplemental planning reference only. Verify against official POH and weather briefings.",
                 28f,
                 762f,
                 footerPaint,
