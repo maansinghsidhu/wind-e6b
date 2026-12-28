@@ -1,0 +1,33 @@
+appId: com.northfield.winde6b
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd
+- assertVisible:
+    id: "canvas_e6b_bezel"
+- assertVisible:
+    id: "txt_e6b_true_heading"
+- assertVisible:
+    id: "txt_e6b_groundspeed"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "btn_tc_plus_10"
+- tapOn:
+    id: "btn_edit_mv"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "key_negate"
+- tapOn:
+    id: "key_apply"
+- waitForAnimationToEnd
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "btn_add_navlog_leg"
+- waitForAnimationToEnd
+- takeScreenshot: "01-solve-e6b-wind-triangle-offline"

@@ -124,6 +124,7 @@ fun SettingsSheet(
                 Text(
                     text = stringResource(R.string.settings_dynamic_color),
                     style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
                 )
                 Switch(
                     checked = prefs.dynamicColor,
@@ -263,7 +264,7 @@ fun SettingsSheet(
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL)).apply {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     }
-                    context.startActivity(intent)
+                    runCatching { context.startActivity(intent) }
                 },
                 modifier = Modifier
                     .fillMaxWidth()

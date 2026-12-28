@@ -18,8 +18,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
+import java.io.InputStream
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -135,15 +137,33 @@ object BriefingExportManager {
         uri: Uri,
     ): Result<WindE6BBackupBundle> = withContext(Dispatchers.IO) {
         runCatching {
-            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                ?: error("Unable to read selected file.")
+            val bytes = context.contentResolver.openInputStream(uri)?.use { stream ->
+                readBoundedBytes(stream, CsvExportSanitizer.MAX_IMPORT_BYTES)
+            } ?: error("Unable to read selected file.")
             val text = CsvExportSanitizer.validateImportBytes(bytes).getOrThrow()
             val bundle = json.decodeFromString<WindE6BBackupBundle>(text)
             check(bundle.navlogLegs.size <= CsvExportSanitizer.MAX_IMPORT_LEGS) {
                 "Backup exceeds maximum ${CsvExportSanitizer.MAX_IMPORT_LEGS} legs limit."
             }
+            check(bundle.aircraftProfiles.size <= 100) {
+                "Backup exceeds maximum 100 aircraft profiles limit."
+            }
             bundle
         }
+    }
+
+    private fun readBoundedBytes(stream: InputStream, maxBytes: Int): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        var total = 0
+        while (true) {
+            val read = stream.read(buf)
+            if (read <= 0) break
+            total += read
+            check(total <= maxBytes) { "Import file exceeds 2 MB safety limit" }
+            out.write(buf, 0, read)
+        }
+        return out.toByteArray()
     }
 
     suspend fun generatePdfBriefing(

@@ -19,10 +19,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -60,7 +61,7 @@ fun CrosswindDaScreen(
     viewModel: WindE6BViewModel,
     modifier: Modifier = Modifier,
 ) {
-    var activeKeypad by remember { mutableStateOf<XwindKeypadTarget?>(null) }
+    var activeKeypad by rememberSaveable { mutableStateOf<XwindKeypadTarget?>(null) }
     val xwind = state.crosswindResult
     val altResult = state.altitudeResult
     val pUnit = state.preferences.pressureUnit
@@ -89,9 +90,9 @@ fun CrosswindDaScreen(
 
         // Runway Advisory Banner
         Surface(
-            color = advisoryColor.copy(alpha = 0.16f),
+            color = MaterialTheme.colorScheme.surfaceContainer,
             shape = MaterialTheme.shapes.medium,
-            border = BorderStroke(1.dp, advisoryColor),
+            border = BorderStroke(1.5.dp, advisoryColor),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Row(
@@ -107,19 +108,28 @@ fun CrosswindDaScreen(
                         xwind.runwayNumber.toString().padStart(2, '0'),
                         xwind.reciprocalRunwayNumber.toString().padStart(2, '0'),
                     ),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontFeatureSettings = "tnum",
+                    ),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Text(
-                    text = when (xwind.advisory) {
-                        CrosswindAdvisory.SAFE -> stringResource(R.string.advisory_safe)
-                        CrosswindAdvisory.CAUTION -> stringResource(R.string.advisory_caution)
-                        CrosswindAdvisory.LIMIT -> stringResource(R.string.advisory_limit)
-                    },
-                    style = TelemetryTextStyle,
+                Surface(
                     color = advisoryColor,
-                    modifier = Modifier.testTag("txt_xwind_advisory"),
-                )
+                    shape = MaterialTheme.shapes.small,
+                ) {
+                    Text(
+                        text = when (xwind.advisory) {
+                            CrosswindAdvisory.SAFE -> stringResource(R.string.advisory_safe)
+                            CrosswindAdvisory.CAUTION -> stringResource(R.string.advisory_caution)
+                            CrosswindAdvisory.LIMIT -> stringResource(R.string.advisory_limit)
+                        },
+                        style = TelemetryTextStyle,
+                        color = Color.White,
+                        modifier = Modifier
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                            .testTag("txt_xwind_advisory"),
+                    )
+                }
             }
         }
 

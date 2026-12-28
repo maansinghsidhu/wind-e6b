@@ -33,7 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -64,7 +64,7 @@ fun NavlogProfilesScreen(
 ) {
     val context = LocalContext.current
     val isPro = state.entitlement.tier == AppTier.PRO
-    var showAddAircraftDialog by remember { mutableStateOf(false) }
+    var showAddAircraftDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -236,6 +236,7 @@ fun NavlogProfilesScreen(
                 text = stringResource(R.string.section_aircraft_profiles),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
             )
             OutlinedButton(
                 onClick = {
@@ -315,10 +316,10 @@ fun NavlogProfilesScreen(
     }
 
     if (showAddAircraftDialog) {
-        var name by remember { mutableStateOf("") }
-        var tail by remember { mutableStateOf("N412WE") }
-        var tas by remember { mutableStateOf("135") }
-        var burn by remember { mutableStateOf("11.0") }
+        var name by rememberSaveable { mutableStateOf("") }
+        var tail by rememberSaveable { mutableStateOf("N412WE") }
+        var tas by rememberSaveable { mutableStateOf("135") }
+        var burn by rememberSaveable { mutableStateOf("11.0") }
 
         AlertDialog(
             onDismissRequest = { showAddAircraftDialog = false },
@@ -378,7 +379,9 @@ fun NavlogProfilesScreen(
                         )
                         showAddAircraftDialog = false
                     },
-                    modifier = Modifier.testTag("btn_save_aircraft"),
+                    modifier = Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_save_aircraft"),
                 ) {
                     Text(stringResource(R.string.action_save))
                 }
