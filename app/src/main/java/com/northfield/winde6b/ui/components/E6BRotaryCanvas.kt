@@ -38,8 +38,6 @@ import androidx.compose.ui.unit.sp
 import com.northfield.winde6b.R
 import com.northfield.winde6b.domain.AviationMath
 import com.northfield.winde6b.domain.WindTriangleResult
-import com.northfield.winde6b.ui.theme.AvionicsAmberGlow
-import com.northfield.winde6b.ui.theme.AvionicsCyanVector
 import com.northfield.winde6b.ui.theme.JetBrainsMonoFamily
 import kotlin.math.PI
 import kotlin.math.atan2
@@ -64,8 +62,8 @@ fun E6BRotaryCanvas(
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
     val onSurface = MaterialTheme.colorScheme.onSurface
     val errorColor = MaterialTheme.colorScheme.error
-    val primaryColor = AvionicsAmberGlow
-    val secondaryColor = AvionicsCyanVector
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
     val a11yDescription = stringResource(
         R.string.a11y_e6b_canvas,
         result.trueCourseDeg,
@@ -261,6 +259,7 @@ private fun DrawScope.drawCompassLabel(
             fontFamily = JetBrainsMonoFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 10.sp,
+            fontFeatureSettings = "tnum",
             color = color,
         ),
     )

@@ -1,0 +1,43 @@
+appId: com.northfield.winde6b
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    id: "tab_metar"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "txt_flight_category"
+- tapOn:
+    id: "btn_sample_ifr"
+- waitForAnimationToEnd
+- assertVisible: "IFR"
+- tapOn:
+    id: "btn_load_metar_to_e6b"
+- waitForAnimationToEnd
+- tapOn:
+    id: "btn_pro_badge"
+- waitForAnimationToEnd
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 35%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "switch_qa_pro_preview"
+- tapOn:
+    id: "btn_close_paywall"
+- waitForAnimationToEnd
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- waitForAnimationToEnd
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "btn_ai_briefing"
+- extendedWaitUntil:
+    visible:
+      id: "card_ai_briefing_output"
+    timeout: 10000
+- takeScreenshot: "03-decode-raw-metar-taf-string"

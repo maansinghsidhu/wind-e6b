@@ -47,11 +47,11 @@ class WindE6BGlanceWidget : GlanceAppWidget() {
         val daLabel = context.getString(R.string.widget_da_label, da)
 
         val badgeColor = when (category) {
-            "VFR" -> Color(0xFF16A34A)
-            "MVFR" -> Color(0xFF2563EB)
-            "IFR" -> Color(0xFFDC2626)
-            "LIFR" -> Color(0xFFC026D3)
-            else -> Color(0xFFFF8F00)
+            "VFR" -> Color(0xFF15803D)
+            "MVFR" -> Color(0xFF1D4ED8)
+            "IFR" -> Color(0xFFB91C1C)
+            "LIFR" -> Color(0xFFA21CAF)
+            else -> Color(0xFF475569)
         }
 
         provideContent {

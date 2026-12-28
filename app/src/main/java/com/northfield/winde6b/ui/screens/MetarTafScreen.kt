@@ -42,6 +42,7 @@ import com.northfield.winde6b.ui.theme.IfrRed
 import com.northfield.winde6b.ui.theme.LifrMagenta
 import com.northfield.winde6b.ui.theme.MvfrBlue
 import com.northfield.winde6b.ui.theme.TelemetryTextStyle
+import com.northfield.winde6b.ui.theme.UnknownSlate
 import com.northfield.winde6b.ui.theme.VfrGreen
 import com.northfield.winde6b.ui.viewmodel.WindE6BUiState
 import com.northfield.winde6b.ui.viewmodel.WindE6BViewModel
@@ -61,7 +62,7 @@ fun MetarTafScreen(
         FlightCategory.MVFR -> MvfrBlue
         FlightCategory.IFR -> IfrRed
         FlightCategory.LIFR -> LifrMagenta
-        FlightCategory.UNKNOWN -> MaterialTheme.colorScheme.outline
+        FlightCategory.UNKNOWN -> UnknownSlate
     }
 
     Column(

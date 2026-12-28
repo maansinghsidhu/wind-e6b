@@ -38,11 +38,8 @@ import com.northfield.winde6b.domain.AviationMath
 import com.northfield.winde6b.domain.CrosswindAdvisory
 import com.northfield.winde6b.domain.CrosswindResult
 import com.northfield.winde6b.ui.theme.AvionicsAmberGlow
-import com.northfield.winde6b.ui.theme.AvionicsCyanVector
 import com.northfield.winde6b.ui.theme.CautionAmber
-import com.northfield.winde6b.ui.theme.IfrRed
 import com.northfield.winde6b.ui.theme.JetBrainsMonoFamily
-import com.northfield.winde6b.ui.theme.VfrGreen
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -67,10 +64,12 @@ fun RunwayCompassCanvas(
     val outlineColor = MaterialTheme.colorScheme.outline
     val onSurface = MaterialTheme.colorScheme.onSurface
     val mutedColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val cardinalColor = MaterialTheme.colorScheme.primary
+    val aircraftColor = MaterialTheme.colorScheme.secondary
     val statusColor = when (result.advisory) {
-        CrosswindAdvisory.SAFE -> VfrGreen
+        CrosswindAdvisory.SAFE -> MaterialTheme.colorScheme.tertiary
         CrosswindAdvisory.CAUTION -> CautionAmber
-        CrosswindAdvisory.LIMIT -> IfrRed
+        CrosswindAdvisory.LIMIT -> MaterialTheme.colorScheme.error
     }
     val a11yDescription = stringResource(
         R.string.a11y_runway_canvas,
@@ -139,7 +138,7 @@ fun RunwayCompassCanvas(
                 val isMajor = deg % 30 == 0
                 val tickIn = if (isMajor) innerR + 3f else outerR - (outerR - innerR) * 0.42f
                 drawLine(
-                    color = if (isCardinal) AvionicsAmberGlow else mutedColor.copy(alpha = 0.65f),
+                    color = if (isCardinal) cardinalColor else mutedColor.copy(alpha = 0.65f),
                     start = Offset(center.x + tickIn * cos(rad).toFloat(), center.y + tickIn * sin(rad).toFloat()),
                     end = Offset(
                         center.x + (outerR - 2f) * cos(rad).toFloat(),
@@ -161,7 +160,8 @@ fun RunwayCompassCanvas(
                             fontFamily = JetBrainsMonoFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp,
-                            color = if (isCardinal) AvionicsAmberGlow else onSurface,
+                            fontFeatureSettings = "tnum",
+                            color = if (isCardinal) cardinalColor else onSurface,
                         ),
                     )
                     val lr = (innerR + outerR) * 0.5f
@@ -205,6 +205,7 @@ fun RunwayCompassCanvas(
                         fontFamily = JetBrainsMonoFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp,
+                        fontFeatureSettings = "tnum",
                         color = Color.White,
                     ),
                 )
@@ -214,6 +215,7 @@ fun RunwayCompassCanvas(
                         fontFamily = JetBrainsMonoFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp,
+                        fontFeatureSettings = "tnum",
                         color = AvionicsAmberGlow,
                     ),
                 )
@@ -249,7 +251,7 @@ fun RunwayCompassCanvas(
                     lineTo(center.x - 3.dp.toPx(), center.y - 2.dp.toPx())
                     close()
                 }
-                drawPath(path = plane, color = AvionicsCyanVector)
+                drawPath(path = plane, color = aircraftColor)
             }
 
             // Wind arrow pointing FROM windDirDeg toward center

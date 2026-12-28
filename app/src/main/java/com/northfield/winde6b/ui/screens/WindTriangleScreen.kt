@@ -3,6 +3,7 @@ package com.northfield.winde6b.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -30,13 +31,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.winde6b.R
 import com.northfield.winde6b.data.billing.AppTier
@@ -69,10 +72,11 @@ fun WindTriangleScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    var activeKeypad by remember { mutableStateOf<E6BKeypadTarget?>(null) }
+    var activeKeypad by rememberSaveable { mutableStateOf<E6BKeypadTarget?>(null) }
     val result = state.e6bResult
     val input = state.e6bInput
     val fuelUnit = state.preferences.fuelUnit
+    val maxTileCols = if (LocalDensity.current.fontScale >= 1.3f) 2 else 3
 
     Column(
         modifier = modifier
@@ -118,7 +122,7 @@ fun WindTriangleScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            maxItemsInEachRow = 3,
+            maxItemsInEachRow = maxTileCols,
         ) {
             TelemetryReadoutTile(
                 label = stringResource(R.string.label_true_heading),
@@ -436,7 +440,8 @@ internal fun TelemetryReadoutTile(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = value,
@@ -449,7 +454,8 @@ internal fun TelemetryReadoutTile(
                     MaterialTheme.colorScheme.onSurface
                 },
                 modifier = Modifier.testTag(tag),
-                maxLines = 1,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -485,17 +491,21 @@ internal fun InstrumentControlRow(
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(
-                    text = valueText,
-                    style = TelemetryTextStyle.copy(
-                        fontSize = MaterialTheme.typography.titleMedium.fontSize,
-                    ),
-                    color = MaterialTheme.colorScheme.onSurface,
+                Box(
                     modifier = Modifier
-                        .heightIn(min = 32.dp)
+                        .heightIn(min = 48.dp)
                         .testTag(valueTag)
                         .clickable(onClick = onTapValue),
-                )
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        text = valueText,
+                        style = TelemetryTextStyle.copy(
+                            fontSize = MaterialTheme.typography.titleMedium.fontSize,
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilledTonalButton(

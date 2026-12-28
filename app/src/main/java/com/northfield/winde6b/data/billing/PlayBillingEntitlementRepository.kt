@@ -243,15 +243,17 @@ class PlayBillingEntitlementRepository(
     override fun onPurchasesUpdated(billingResult: BillingResult, purchases: List<Purchase>?) {
         when (billingResult.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
+                val validIds = ProProduct.entries.map { it.productId }.toSet()
                 var granted = false
                 var pending = false
                 purchases?.forEach { purchase ->
-                    when (purchase.purchaseState) {
-                        Purchase.PurchaseState.PURCHASED -> {
+                    val matchesKnownSku = purchase.products.any { it in validIds }
+                    when {
+                        matchesKnownSku && purchase.purchaseState == Purchase.PurchaseState.PURCHASED -> {
                             granted = true
                             acknowledgeIfNeeded(purchase)
                         }
-                        Purchase.PurchaseState.PENDING -> {
+                        matchesKnownSku && purchase.purchaseState == Purchase.PurchaseState.PENDING -> {
                             pending = true
                         }
                     }

@@ -1,0 +1,27 @@
+appId: com.northfield.winde6b
+---
+- launchApp
+- waitForAnimationToEnd
+- tapOn:
+    id: "tab_xwind"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "canvas_runway_compass"
+- assertVisible:
+    id: "txt_xwind_component"
+- assertVisible:
+    id: "txt_headwind_component"
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- waitForAnimationToEnd
+- tapOn:
+    id: "btn_rwy_next"
+- waitForAnimationToEnd
+- swipe:
+    start: "8%, 75%"
+    end: "8%, 25%"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "txt_density_altitude"
+- takeScreenshot: "02-visualize-runway-crosswind-component"
