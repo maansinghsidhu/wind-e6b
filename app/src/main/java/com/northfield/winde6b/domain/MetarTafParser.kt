@@ -70,25 +70,25 @@ object MetarTafParser {
     )
     private val TAF_SPLIT_REGEX = Regex("(?=\\b(?:FM\\d{6}|TEMPO|BECMG|PROB\\d{2})\\b)")
 
-    private class ParseAccumulator(
-        var reportType: String = "METAR",
-        var stationId: String = "----",
-        var obsTime: String = "--",
-        var isAuto: Boolean = false,
-        var windDir: Int? = null,
-        var windVar: Boolean = false,
-        var windSpeedKt: Int? = null,
-        var windGustKt: Int? = null,
-        var windSector: String? = null,
-        var visSm: Double? = null,
-        var visDisplay: String = "--",
-        val wxList: MutableList<String> = mutableListOf(),
-        val clouds: MutableList<CloudLayer> = mutableListOf(),
-        var tempC: Int? = null,
-        var dewC: Int? = null,
-        var altInHg: Double? = null,
-        var altHpa: Int? = null,
-    )
+    private class ParseAccumulator {
+        var reportType: String = "METAR"
+        var stationId: String = "----"
+        var obsTime: String = "--"
+        var isAuto: Boolean = false
+        var windDir: Int? = null
+        var windVar: Boolean = false
+        var windSpeedKt: Int? = null
+        var windGustKt: Int? = null
+        var windSector: String? = null
+        var visSm: Double? = null
+        var visDisplay: String = "--"
+        val wxList: MutableList<String> = mutableListOf()
+        val clouds: MutableList<CloudLayer> = mutableListOf()
+        var tempC: Int? = null
+        var dewC: Int? = null
+        var altInHg: Double? = null
+        var altHpa: Int? = null
+    }
 
     fun parse(rawInput: String): DecodedMetarTaf {
         val cleaned = rawInput

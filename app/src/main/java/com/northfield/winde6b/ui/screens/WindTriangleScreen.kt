@@ -322,7 +322,7 @@ fun WindTriangleScreen(
     }
 
     activeKeypad?.let { target ->
-        val (titleRes, initialVal, unit, allowNeg, allowDec) = when (target) {
+        val cfg = when (target) {
             E6BKeypadTarget.TRUE_COURSE -> KeypadConfig(
                 R.string.input_true_course,
                 input.trueCourseDeg.roundToInt().toString(),
@@ -374,11 +374,11 @@ fun WindTriangleScreen(
             )
         }
         AviationKeypadSheet(
-            title = stringResource(titleRes),
-            initialValue = initialVal,
-            unitLabel = unit,
-            allowNegative = allowNeg,
-            allowDecimal = allowDec,
+            title = stringResource(cfg.titleRes),
+            initialValue = cfg.initial,
+            unitLabel = cfg.unit,
+            allowNegative = cfg.allowNeg,
+            allowDecimal = cfg.allowDec,
             onDismiss = { activeKeypad = null },
             onConfirm = { num ->
                 when (target) {

@@ -11,10 +11,9 @@ plugins {
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.exists()) {
-        keystorePropertiesFile.inputStream().use { load(it) }
-    }
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
@@ -137,13 +136,19 @@ spotless {
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
                 "ktlint_standard_no-wildcard-imports" to "disabled",
                 "ktlint_standard_backing-property-naming" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
                 "max_line_length" to "120",
             ),
         )
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "max_line_length" to "120",
+            ),
+        )
     }
 }
 

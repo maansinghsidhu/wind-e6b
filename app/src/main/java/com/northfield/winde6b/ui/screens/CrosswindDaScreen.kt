@@ -281,7 +281,7 @@ fun CrosswindDaScreen(
     }
 
     activeKeypad?.let { target ->
-        val (titleRes, initial, unit, allowNeg, allowDec) = when (target) {
+        val cfg = when (target) {
             XwindKeypadTarget.RUNWAY -> TripleConfig(
                 R.string.input_runway_number,
                 state.runwayNumber.toString(),
@@ -347,11 +347,11 @@ fun CrosswindDaScreen(
             )
         }
         AviationKeypadSheet(
-            title = stringResource(titleRes),
-            initialValue = initial,
-            unitLabel = unit,
-            allowNegative = allowNeg,
-            allowDecimal = allowDec,
+            title = stringResource(cfg.titleRes),
+            initialValue = cfg.initial,
+            unitLabel = cfg.unit,
+            allowNegative = cfg.allowNeg,
+            allowDecimal = cfg.allowDec,
             onDismiss = { activeKeypad = null },
             onConfirm = { value ->
                 when (target) {

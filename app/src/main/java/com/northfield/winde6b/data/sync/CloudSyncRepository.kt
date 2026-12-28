@@ -176,6 +176,11 @@ class CloudSyncRepository(
     }
 
     private suspend fun pullRemoteRecords(db: FirebaseFirestore, uid: String) {
+        pullRemoteProfiles(db, uid)
+        pullRemoteLegs(db, uid)
+    }
+
+    private suspend fun pullRemoteProfiles(db: FirebaseFirestore, uid: String) {
         val remoteProfiles = db.collection("users").document(uid)
             .collection("records").document("aircraft_profiles")
             .collection("items").get().await()
@@ -198,7 +203,9 @@ class CloudSyncRepository(
         if (pulledProfiles.isNotEmpty()) {
             aircraftDao.upsertAll(pulledProfiles)
         }
+    }
 
+    private suspend fun pullRemoteLegs(db: FirebaseFirestore, uid: String) {
         val remoteLegs = db.collection("users").document(uid)
             .collection("records").document("navlog_legs")
             .collection("items").get().await()
@@ -259,9 +266,4 @@ class CloudSyncRepository(
         "oatCelsius" to oatCelsius,
         "updatedAtEpochMs" to updatedAtEpochMs,
     )
-                isSyncing = false,
-                errorMessage = err.message ?: "Sync failed",
-            )
-        }
-    }
 }
