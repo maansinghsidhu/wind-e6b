@@ -175,9 +175,9 @@ class PreFlightAiBriefingService(private val context: Context) {
         oat: Double,
         routeSummary: String,
     ): String {
-        val hasMoisture = decoded.weatherPhenomena.any {
-            it.contains("RA") || it.contains("DZ") || it.contains("SN") ||
-                it.contains("FZ") || it.contains("FG") || it.contains("BR")
+        val moistureCodes = listOf("RA", "DZ", "SN", "FZ", "FG", "BR")
+        val hasMoisture = decoded.weatherPhenomena.any { wx ->
+            moistureCodes.any { code -> wx.contains(code) }
         }
         val wxTokens = decoded.weatherPhenomena.joinToString(" ")
         val tempC = decoded.temperatureC

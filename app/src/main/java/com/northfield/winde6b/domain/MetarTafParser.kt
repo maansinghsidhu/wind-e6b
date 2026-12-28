@@ -222,9 +222,9 @@ object MetarTafParser {
 
     private fun parseVisibilityToken(tokens: List<String>, idx: Int, acc: ParseAccumulator): Int {
         val tok = tokens[idx]
-        if (tok.matches(Regex("^\\d+$")) && idx + 1 < tokens.size &&
-            VIS_FRACTION_REGEX.matches(tokens[idx + 1])
-        ) {
+        val isWholeDigits = tok.matches(Regex("^\\d+$"))
+        val hasNextFraction = idx + 1 < tokens.size && VIS_FRACTION_REGEX.matches(tokens[idx + 1])
+        if (isWholeDigits && hasNextFraction) {
             val whole = tok.toDoubleOrNull() ?: 0.0
             val nextTok = tokens[idx + 1]
             acc.visSm = whole + parseFractionSm(nextTok)
