@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">升级</string>
+    <string name="a11y_open_settings">打开设置</string>
+
+    <string name="bay_e6b_wind">E6B 风向计算</string>
+    <string name="bay_crosswind_da">侧风计算</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">航行日志</string>
+
+    <string name="a11y_e6b_canvas">旋转式E6B风三角计算盘：真航线 %1$d 度，真航向 %2$d 度，地速 %3$d 节</string>
+    <string name="e6b_drag_bezel_hint">拖动外圈以旋转真航线</string>
+    <string name="e6b_wind_exceeds_tas">风速等于或超过真 airspeed (TAS)；请验证巡航速度。</string>
+
+    <string name="label_true_heading">真航向</string>
+    <string name="label_mag_heading">磁航向</string>
+    <string name="label_groundspeed">地速</string>
+    <string name="label_wca">风 偏 角</string>
+    <string name="label_ete">航段用时</string>
+    <string name="label_fuel_req">所需燃油</string>
+
+    <string name="input_true_course">真航线 (TC)</string>
+    <string name="input_wind_dir">风向 (来向)</string>
+    <string name="input_wind_speed">风速</string>
+    <string name="input_tas">真 airspeed (TAS)</string>
+    <string name="input_mag_var">磁差 (E- / W+)</string>
+    <string name="input_leg_distance">航段距离</string>
+    <string name="input_fuel_burn">耗油率</string>
+
+    <string name="label_from_ident">出发地代码</string>
+    <string name="label_to_ident">目的地代码</string>
+    <string name="action_add_leg">添加到航行日志</string>
+    <string name="action_share">分享</string>
+
+    <string name="a11y_runway_canvas">跑道 %1$d罗盘玫瑰：%2$d 节侧风，%3$d 节顺/逆风分量</string>
+    <string name="rwy_heading_pair">跑道 %1$s / %2$s</string>
+    <string name="advisory_safe">安全</string>
+    <string name="advisory_caution">注意</string>
+    <string name="advisory_limit">极限</string>
+
+    <string name="label_crosswind">侧 风</string>
+    <string name="label_headwind_short">逆 风</string>
+    <string name="label_tailwind_short">顺 风</string>
+    <string name="input_runway_number">活动跑道</string>
+
+    <string name="section_density_altitude">ISA 密度与气压高度</string>
+    <string name="label_density_alt">密度高度</string>
+    <string name="label_pressure_alt">气压高度</string>
+    <string name="label_isa_deviation">ISA 偏差</string>
+    <string name="label_takeoff_factor">起飞滑跑因数</string>
+    <string name="input_field_elev">机场标高</string>
+    <string name="input_altimeter">气压altimeter设定</string>
+    <string name="input_oat">外部气温 (OAT)</string>
+    <string name="input_dewpoint">露点温度</string>
+
+    <string name="input_metar_raw">原始 ICAO METAR 或 TAF</string>
+    <string name="action_decode_metar">离线解码</string>
+    <string name="action_apply_to_e6b">加载到 E6B</string>
+
+    <string name="label_surface_wind">地面风</string>
+    <string name="label_visibility">能见度</string>
+    <string name="label_ceiling">云底高</string>
+    <string name="label_unlimited">无限</string>
+    <string name="label_temp_dew">温度 / 露点</string>
+    <string name="label_weather_wx">天气现象</string>
+    <string name="label_cloud_layers">云层</string>
+    <string name="label_taf_periods">TAF 预报时段</string>
+
+    <string name="ai_briefer_title">AI 飞行前气象与口试简报员</string>
+    <string name="ai_briefer_subtitle">根据 METAR/TAF 综合分析结冰、侧风、密度高度风险及 DPE checkride 口试问题。</string>
+    <string name="action_run_ai_briefer">生成飞行前简报</string>
+    <string name="action_unlock_ai_briefer">在 Pro 中解锁 AI 简报员</string>
+
+    <string name="section_navlog_legs">越野航行日志</string>
+    <string name="empty_navlog_title">未添加航行日志航段</string>
+    <string name="empty_navlog_body">在 E6B 风向计算中求解航段，或点击下方离线记录您的第一个飞行航段。</string>
+    <string name="action_delete_leg">删除航段</string>
+    <string name="navlog_totals_line">总计：%1$d 海里 • %2$d 分钟 • %3$s 加仑</string>
+
+    <string name="action_export_csv">分享 CSV</string>
+    <string name="action_export_pdf">PDF 简报</string>
+    <string name="section_aircraft_profiles">飞机 POH 性能配置文件</string>
+    <string name="action_add_aircraft">添加飞机</string>
+
+    <string name="dialog_new_aircraft_title">新建飞机 POH 配置文件</string>
+    <string name="field_aircraft_name">飞机型号</string>
+    <string name="field_tail_number">机号</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+
+    <string name="paywall_title">WindE6B Pro 驾驶舱</string>
+    <string name="paywall_subtitle">所有核心 E6B、侧风和 METAR 工具永久离线免费。升级即可获得多航段计划、PDF 简报、云同步及 AI 口试备考功能。</string>
+    <string name="perk_ai_briefer">Gemini 2.5 Flash METAR/TAF 危险预警与 DPE 口试教练</string>
+    <string name="perk_pdf_navlog">精美的 PDF 越野航行日志简报单</string>
+    <string name="perk_multi_leg">无限多航段飞行计划与自定义 POH 飞机档案</string>
+    <string name="perk_cloud_sync">可选的加密 Google + Firestore 多设备同步</string>
+    <string name="paywall_pending_notice">您的购买正在等待 Google Play 确认，确认后将自动激活。</string>
+
+    <string name="plan_monthly">Pro 月度订阅</string>
+    <string name="plan_yearly">Pro 年度订阅 (超值)</string>
+    <string name="plan_lifetime">永久买断</string>
+    <string name="action_select_plan">选择</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="action_close">关闭</string>
+
+    <string name="qa_pro_preview_title">离线 QA Pro 预览</string>
+    <string name="qa_pro_preview_desc">在离线状态下模拟 Pro 功能，用于驾驶舱检查与 QA 测试。</string>
+
+    <string name="settings_title">驾驶舱设置</string>
+    <string name="settings_theme">仪表盘主题</string>
+    <string name="theme_dark_cockpit">夜间驾驶舱</string>
+    <string name="theme_light_kneeboard">日间膝板</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_units">航空单位</string>
+
+    <string name="settings_cloud_sync">可选云同步</string>
+    <string name="action_google_signin">使用 Google 登录</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="action_signout">登出</string>
+    <string name="action_export_json">导出 JSON</string>
+    <string name="action_import_json">导入 JSON</string>
+    <string name="action_privacy_policy">隐私政策</string>
+    <string name="aviation_disclaimer">仅供辅助飞行计划参考。飞行前务必对照官方飞机 POH 及官方气象简报核实性能数据。</string>
+
+    <string name="action_clear">清除</string>
+    <string name="action_backspace">退格</string>
+    <string name="action_apply">应用</string>
+
+    <string name="widget_description">显示最新解码的 METAR 飞行类别、地面风速风向及密度高度。</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">风向风速 %1$s</string>
+    <string name="widget_alt_label">高度 %1$s</string>
+    <string name="widget_da_label">密度高度：%1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B 风向</string>
+    <string name="shortcut_xwind_short">侧风</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

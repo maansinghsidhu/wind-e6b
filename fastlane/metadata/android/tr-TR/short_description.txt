@@ -1,0 +1,1 @@
+Çevrimdışı E6B rüzgar üçgeni, 360° yanal rüzgar gülü, DA ve METAR/TAF çözücü.

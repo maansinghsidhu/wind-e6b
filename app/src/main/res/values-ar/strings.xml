@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WindE6B</string>
+    <string name="badge_pro_active">برو</string>
+    <string name="badge_upgrade_pro">ترقية</string>
+    <string name="a11y_open_settings">فتح الإعدادات</string>
+
+    <string name="bay_e6b_wind">رياح E6B</string>
+    <string name="bay_crosswind_da">الرياح التقاطعية</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">سجل الملاحة</string>
+
+    <string name="a11y_e6b_canvas">مثلث رياح E6B الدوار: مسار حقيقي %1$d درجة، اتجاه حقيقي %2$d درجة، سرعة أرضية %3$d عقدة</string>
+    <string name="e6b_drag_bezel_hint">اسحب الإطار لتدوير المسار الحقيقي</string>
+    <string name="e6b_wind_exceeds_tas">سرعة الرياح تساوي أو تزيد عن السرعة الهوائية الحقيقية؛ تحقق من سرعة الطيران.</string>
+
+    <string name="label_true_heading">الاتجاه الحقيقي</string>
+    <string name="label_mag_heading">الاتجاه المغناطيسي</string>
+    <string name="label_groundspeed">السرعة الأرضية</string>
+    <string name="label_wca">تصحيح الرياح</string>
+    <string name="label_ete">وقت المرحلة</string>
+    <string name="label_fuel_req">الوقود المطلوب</string>
+
+    <string name="input_true_course">المسار الحقيقي (TC)</string>
+    <string name="input_wind_dir">اتجاه الرياح (من)</string>
+    <string name="input_wind_speed">سرعة الرياح</string>
+    <string name="input_tas">السرعة الهوائية الحقيقية (TAS)</string>
+    <string name="input_mag_var">الانحراف المغناطيسي (E- / W+)</string>
+    <string name="input_leg_distance">مسافة المرحلة</string>
+    <string name="input_fuel_burn">معدل استهلاك الوقود</string>
+
+    <string name="label_from_ident">من معرف</string>
+    <string name="label_to_ident">إلى معرف</string>
+    <string name="action_add_leg">إضافة إلى سجل الملاحة</string>
+    <string name="action_share">مشاركة</string>
+
+    <string name="a11y_runway_canvas">وردة بوصلة المدرج %1$d: %2$d عقدة رياح تقاطعية، %3$d عقدة مركبة رياح معاكسة</string>
+    <string name="rwy_heading_pair">المدرج %1$s / %2$s</string>
+    <string name="advisory_safe">آمن</string>
+    <string name="advisory_caution">تنبيه</string>
+    <string name="advisory_limit">حد</string>
+
+    <string name="label_crosswind">الرياح التقاطعية</string>
+    <string name="label_headwind_short">رياح معاكسة</string>
+    <string name="label_tailwind_short">رياح خلفية</string>
+    <string name="input_runway_number">المدرج النشط</string>
+
+    <string name="section_density_altitude">ارتفاع الكثافة والضغط ISA</string>
+    <string name="label_density_alt">ارتفاع الكثافة</string>
+    <string name="label_pressure_alt">ارتفاع الضغط</string>
+    <string name="label_isa_deviation">انحراف ISA</string>
+    <string name="label_takeoff_factor">معامل الإقلاع</string>
+    <string name="input_field_elev">ارتفاع المطار</string>
+    <string name="input_altimeter">إعداد مقياس الارتفاع</string>
+    <string name="input_oat">درجة حرارة الهواء الخارجي (OAT)</string>
+    <string name="input_dewpoint">نقطة الندى</string>
+
+    <string name="input_metar_raw">تقرير METAR أو TAF خام</string>
+    <string name="action_decode_metar">فك التشفير دون اتصال</string>
+    <string name="action_apply_to_e6b">تحميل إلى E6B</string>
+
+    <string name="label_surface_wind">الرياح السطحية</string>
+    <string name="label_visibility">الرؤية</string>
+    <string name="label_ceiling">السقف</string>
+    <string name="label_unlimited">غير محدود</string>
+    <string name="label_temp_dew">الحرارة / الندى</string>
+    <string name="label_weather_wx">الظواهر الجوية</string>
+    <string name="label_cloud_layers">طبقات السحب</string>
+    <string name="label_taf_periods">فترات توقعات TAF</string>
+
+    <string name="ai_briefer_title">موجز الطقس والأسئلة الشفهية بالذكاء الاصطناعي</string>
+    <string name="ai_briefer_subtitle">يلخص مخاطر التجلط والرياح التقاطعية وارتفاع الكثافة الأسئلة الشفهية لامتحان DPE من تقارير METAR/TAF.</string>
+    <string name="action_run_ai_briefer">إنشاء موجز ما قبل الرحلة</string>
+    <string name="action_unlock_ai_briefer">فتح الموجز الذكي في النسخة الاحترافية</string>
+
+    <string name="section_navlog_legs">سجل الملاحة عبر البلاد</string>
+    <string name="empty_navlog_title">لم تتم إضافة مراسلة سجل الملاحة</string>
+    <string name="empty_navlog_body">قم بحل مرحلة في نافذة رياح E6B أو اضغط أدناه لتسجيل مقطع رحلتك الأول دون اتصال.</string>
+    <string name="action_delete_leg">حذف المرحلة</string>
+    <string name="navlog_totals_line">المجموع: %1$d NM • %2$d MIN • %3$s GAL</string>
+
+    <string name="action_export_csv">مشاركة CSV</string>
+    <string name="action_export_pdf">موجز PDF</string>
+    <string name="section_aircraft_profiles">ملفات تعريف POH للطائرات</string>
+    <string name="action_add_aircraft">إضافة طائرة</string>
+
+    <string name="dialog_new_aircraft_title">ملف تعريف POH طائرة جديد</string>
+    <string name="field_aircraft_name">طراز الطائرة</string>
+    <string name="field_tail_number">رقم الذيل</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+
+    <string name="paywall_title">قمرة القيادة الاحترافية WindE6B</string>
+    <string name="paywall_subtitle">تظل جميع أدوات E6B الأساسية والرياح التقاطعية وMETAR مجانية دون اتصال بالإنترنت للأبد. قم بالترقية للخطط متعددة المراحل وموجزات PDF والمزامنة السحابية والتحضير الشفهي بالذكاء الاصطناعي.</string>
+    <string name="perk_ai_briefer">مدرب مخاطر METAR/TAF والأسئلة الشفهية Gemini 2.5 Flash</string>
+    <string name="perk_pdf_navlog">أوراق موجز سجل الملاحة PDF ذات العلامة التجارية</string>
+    <string name="perk_multi_leg">خطط رحلات متعددة المراحل غير محدودة وطائرات POH مخصصة</string>
+    <string name="perk_cloud_sync">مزامنة اختيارية مشفرة متعددة الأجهزة عبر Google وFirestore</string>
+    <string name="paywall_pending_notice">عملية الشراء قيد انتظار تأكيد Google Play وسيتم تفعيلها تلقائياً بمجرد اكتمالها.</string>
+
+    <string name="plan_monthly">برو شهري</string>
+    <string name="plan_yearly">برو سنوي (أفضل قيمة)</string>
+    <string name="plan_lifetime">فتح مدى الحياة</string>
+    <string name="action_select_plan">تحديد</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="action_close">إغلاق</string>
+
+    <string name="qa_pro_preview_title">معاينة Pro لضمان الجودة دون اتصال</string>
+    <string name="qa_pro_preview_desc">محاكاة ميزات Pro دون اتصال لفحوصات قمرة القيادة واختبار QA.</string>
+
+    <string name="settings_title">إعدادات قمرة القيادة</string>
+    <string name="settings_theme">سمة الأجهزة</string>
+    <string name="theme_dark_cockpit">قمرة القيادة الليلية</string>
+    <string name="theme_light_kneeboard">لوحة الركبة النهارية</string>
+    <string name="theme_system">النظام</string>
+    <string name="settings_dynamic_color">اللون الديناميكي Material You</string>
+    <string name="settings_units">وحدات الطيران</string>
+
+    <string name="settings_cloud_sync">المزامنة السحابية الاختيارية</string>
+    <string name="action_google_signin">تسجيل الدخول بواسطة Google</string>
+    <string name="action_sync_now">مزامنة الآن</string>
+    <string name="action_signout">تسجيل الخروج</string>
+    <string name="action_export_json">تصدير JSON</string>
+    <string name="action_import_json">استيراد JSON</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
+    <string name="aviation_disclaimer">مرجع تخطيط رحلات إضافي فقط. تحقق دائماً من الأداء مقابل دليل طيران الطائرة الرسمي (POH) وموجزات الطقس الرسمية قبل الإقلاع.</string>
+
+    <string name="action_clear">مسح</string>
+    <string name="action_backspace">مسح حرف</string>
+    <string name="action_apply">تطبيق</string>
+
+    <string name="widget_description">يعرض آخر فئة طيران METAR تم فك تشفيرها، والرياح السطحية، وارتفاع الكثافة.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">الرياح %1$s</string>
+    <string name="widget_alt_label">الارتفاع %1$s</string>
+    <string name="widget_da_label">ارتفاع الكثافة: %1$d قدم</string>
+
+    <string name="shortcut_e6b_short">رياح E6B</string>
+    <string name="shortcut_xwind_short">رياح تقاطعية</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

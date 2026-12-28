@@ -1,0 +1,1 @@
+Versão inicial v1.0.0: Bisel de triângulo de vento E6B rotativo, rosa de ventos cruzados de pista 360°, altitude de densidade ISA, decodificador METAR/TAF offline, widget de cockpit Glance 4x2 e assistente oral de IA WindE6B Pro & exportação de navlog em PDF.

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Freischalten</string>
+    <string name="a11y_open_settings">Einstellungen öffnen</string>
+
+    <string name="bay_e6b_wind">E6B Wind</string>
+    <string name="bay_crosswind_da">Seitenwind</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">Navlog</string>
+
+    <string name="a11y_e6b_canvas">Rotierender E6B-Winldreieckrechner: Rechtweisender Kurs %1$d Grad, Rechtweisender Steuerkurs %2$d Grad, True Airspeed / Grundgeschwindigkeit %3$d Knoten</string>
+    <string name="e6b_drag_bezel_hint">Ring ziehen, um den rechtweisenden Kurs zu drehen</string>
+    <string name="e6b_wind_exceeds_tas">Windgeschwindigkeit entspricht oder übertrifft die True Airspeed (TAS); Reisegeschwindigkeit überprüfen.</string>
+
+    <string name="label_true_heading">RWY STK</string>
+    <string name="label_mag_heading">MAG STK</string>
+    <string name="label_groundspeed">ÜBERGRUNDGESCHW</string>
+    <string name="label_wca">WINDWINKEL</string>
+    <string name="label_ete">ETAPPEN-ETE</string>
+    <string name="label_fuel_req">TREIBSTOFF</string>
+
+    <string name="input_true_course">Rechtweisender Kurs (TC)</string>
+    <string name="input_wind_dir">Windrichtung (Aus)</string>
+    <string name="input_wind_speed">Windgeschwindigkeit</string>
+    <string name="input_tas">True Airspeed (TAS)</string>
+    <string name="input_mag_var">Missweisung (O- / W+)</string>
+    <string name="input_leg_distance">Etappendistanz</string>
+    <string name="input_fuel_burn">Kraftstoffverbrauch</string>
+
+    <string name="label_from_ident">Von ID</string>
+    <string name="label_to_ident">Nach ID</string>
+    <string name="action_add_leg">Zum Navlog hinzufügen</string>
+    <string name="action_share">Teilen</string>
+
+    <string name="a11y_runway_canvas">Pistenkompassrose %1$d: %2$d Knoten Seitenwind, %3$d Knoten Gegenwindkomponente</string>
+    <string name="rwy_heading_pair">Piste %1$s / %2$s</string>
+    <string name="advisory_safe">SICHER</string>
+    <string name="advisory_caution">VORSICHT</string>
+    <string name="advisory_limit">GRENZE</string>
+
+    <string name="label_crosswind">SEITENWIND</string>
+    <string name="label_headwind_short">GEGENWIND</string>
+    <string name="label_tailwind_short">RÜCKENWIND</string>
+    <string name="input_runway_number">Aktive Piste</string>
+
+    <string name="section_density_altitude">ISA-Dichte- &amp; Druckhöhe</string>
+    <string name="label_density_alt">DICHTEHÖHE</string>
+    <string name="label_pressure_alt">DRUCKHÖHE</string>
+    <string name="label_isa_deviation">ISA-ABWEICHUNG</string>
+    <string name="label_takeoff_factor">STARTFAKTOR</string>
+    <string name="input_field_elev">Platzhöhe</string>
+    <string name="input_altimeter">Altimetereinstellung</string>
+    <string name="input_oat">Außentemperatur (OAT)</string>
+    <string name="input_dewpoint">Taupunkt</string>
+
+    <string name="input_metar_raw">ICAO METAR oder TAF Rohdaten</string>
+    <string name="action_decode_metar">Offline entschlüsseln</string>
+    <string name="action_apply_to_e6b">In E6B laden</string>
+
+    <string name="label_surface_wind">BODENWIND</string>
+    <string name="label_visibility">SICHTWEITE</string>
+    <string name="label_ceiling">WOLKENBASIS</string>
+    <string name="label_unlimited">UNBEGRENZT</string>
+    <string name="label_temp_dew">TEMP / TAUPUNKT</string>
+    <string name="label_weather_wx">WETTERERSCHEINUNGEN</string>
+    <string name="label_cloud_layers">WOLKENSCHICHTEN</string>
+    <string name="label_taf_periods">TAF-VORHERSAGEZEITRÄUME</string>
+
+    <string name="ai_briefer_title">KI-Flugwetter- &amp; mündlicher Prüfungs-Briefer</string>
+    <string name="ai_briefer_subtitle">Fasst Vereisungs-, Seitenwind- und Dichtehöhenrisiken sowie DPE-Prüfungsfragen aus Ihrem METAR/TAF zusammen.</string>
+    <string name="action_run_ai_briefer">Flugvorbereitung erstellen</string>
+    <string name="action_unlock_ai_briefer">KI-Briefer in Pro freischalten</string>
+
+    <string name="section_navlog_legs">Überland-Navlog</string>
+    <string name="empty_navlog_title">Keine Navlog-Etappen hinzugefügt</string>
+    <string name="empty_navlog_body">Lösen Sie eine Etappe im E6B-Windbereich oder tippen Sie unten, um Ihr erstes Flugsegment offline zu protokollieren.</string>
+    <string name="action_delete_leg">Etappe löschen</string>
+    <string name="navlog_totals_line">GESAMT: %1$d NM • %2$d MIN • %3$s GAL</string>
+
+    <string name="action_export_csv">CSV teilen</string>
+    <string name="action_export_pdf">PDF-Briefing</string>
+    <string name="section_aircraft_profiles">Flugzeug-POH-Profile</string>
+    <string name="action_add_aircraft">Flugzeug hinzufügen</string>
+
+    <string name="dialog_new_aircraft_title">Neues Flugzeug-POH-Profil</string>
+    <string name="field_aircraft_name">Flugzeugmuster</string>
+    <string name="field_tail_number">Luftfahrzeugkennzeichen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+
+    <string name="paywall_title">WindE6B Pro Cockpit</string>
+    <string name="paywall_subtitle">Alle E6B-, Seitenwind- und METAR-Kernwerkzeuge bleiben für immer offline kostenlos. Upgrade für Mehrfachetappen, PDF-Briefings, Cloud-Sync und KI-Prüfungsvorbereitung.</string>
+    <string name="perk_ai_briefer">Gemini 2.5 Flash METAR/TAF-Gefahren- &amp; DPE-Prüfungscoach</string>
+    <string name="perk_pdf_navlog">Branded PDF-Überland-Navlog-Briefingbögen</string>
+    <string name="perk_multi_leg">Unbegrenzte Mehrfachetappen &amp; benutzerdefinierte POH-Flugzeuge</string>
+    <string name="perk_cloud_sync">Optionaler verschlüsselter Google- + Firestore-Gerätesync</string>
+    <string name="paywall_pending_notice">Ihr Kauf wartet auf Google Play-Bestätigung und wird nach Freigabe automatisch aktiviert.</string>
+
+    <string name="plan_monthly">Monatliches Pro</string>
+    <string name="plan_yearly">Jährliches Pro (Bester Wert)</string>
+    <string name="plan_lifetime">Unbegrenzter Lebenszeit-Zugang</string>
+    <string name="action_select_plan">Auswählen</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="action_close">Schließen</string>
+
+    <string name="qa_pro_preview_title">Offline QA Pro Vorschau</string>
+    <string name="qa_pro_preview_desc">Simulieren Sie Pro-Funktionen offline für Cockpit-Checks und QA-Tests.</string>
+
+    <string name="settings_title">Cockpit-Einstellungen</string>
+    <string name="settings_theme">Instrumenten-Design</string>
+    <string name="theme_dark_cockpit">Nachtcockpit</string>
+    <string name="theme_light_kneeboard">Tag-Kneeboard</string>
+    <string name="theme_system">System</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_units">Luftfahrt-Einheiten</string>
+
+    <string name="settings_cloud_sync">Optionale Cloud-Synchronisierung</string>
+    <string name="action_google_signin">Mit Google anmelden</string>
+    <string name="action_sync_now">Jetzt synchronisieren</string>
+    <string name="action_signout">Abmelden</string>
+    <string name="action_export_json">JSON exportieren</string>
+    <string name="action_import_json">JSON importieren</string>
+    <string name="action_privacy_policy">Datenschutzbestimmungen</string>
+    <string name="aviation_disclaimer">Nur ergänzende Flugplanungsreferenz. Überprüfen Sie die Leistung vor dem Flug stets anhand des offiziellen Flugzeug-POH und offizieller Wetterbriefings.</string>
+
+    <string name="action_clear">Löschen</string>
+    <string name="action_backspace">Rücktaste</string>
+    <string name="action_apply">Anwenden</string>
+
+    <string name="widget_description">Zeigt die zuletzt decodierte METAR-Flugkategorie, Bodenwind und Dichtehöhe an.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">Wind %1$s</string>
+    <string name="widget_alt_label">Alt %1$s</string>
+    <string name="widget_da_label">Dichtehöhe: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B Wind</string>
+    <string name="shortcut_xwind_short">Seitenwind</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

@@ -1,0 +1,17 @@
+O **WindE6B** é um computador de voo E6B de precisão offline, visualizador de vento cruzado de pista de 360 graus, calculador de altitude de densidade ISA e decodificador ICAO METAR/TAF construído para pilotos alunos, CFIs e planejamento de voo cross-country na aviação geral — com login obrigatório zero e sem anúncios.
+
+FERRAMENTAS OFFLINE ESSENCIAIS (GRATUITAS PARA SEMPRE)
+• Computador de Triângulo de Vento E6B Rotativo: Arraste a régua de cálculo interativa para definir a rota verdadeira e inspecionar vetores de vento em tempo real, proa verdadeira, proa magnética, ângulo de correção de vento (WCA), velocidade no solo, ETE do trecho e consumo de combustível.
+• Rosa dos Ventos de Pista 360°: Visualize ventos de proa, de cauda e componentes de vento cruzado esquerdo/direito em uma rosa de pista animada com avisos SEGURO, CUIDADO e LIMITE.
+• Altitude de Pressão e Densidade ISA: Calcule altitude de pressão, altitude de densidade, desvio de temperatura ISA e fator estimado de corrida de decolagem em inHg ou hPa e °C ou °F.
+• Teclado Numérico com Sinal Aeronáutico: Teclado numérico adequado para o cockpit com suporte a temperaturas negativas, variação magnética negativa e decimais sem frustração.
+• Decodificador ICAO METAR e TAF Offline: Cole qualquer METAR, SPECI ou TAF para decodificar vento, rajadas, visibilidade, tetos de nuvens, selos de categoria VFR/MVFR/IFR/LIFR e carregar condições diretamente no E6B.
+• Widget de Cockpit Glance 4x2: Mantenha a categoria de voo, vento de superfície, altímetro e altitude de densidade da última estação decodificada na sua tela inicial.
+
+ATUALIZAÇÃO WINDE6B PRO
+• Assistente Oral e Meteorológico de Pré-Voo Gemini 2.5 Flash: Transforme relatórios METAR/TAF colados em alertas de gelo, vento cruzado e altitude de densidade, além de perguntas e respostas orais para checkride DPE.
+• Exportação de Briefing em PDF com Marca: Gere folhas de briefing de navlog em PDF limpas e prontas para sua prancheta.
+• Planos de Múltiplos Trechos Ilimitados e Perfis POH de Aeronaves Customizados: Compare TAS de cruzeiro, taxas de consumo e limites de vento cruzado de várias aeronaves.
+• Sincronização em Nuvem Multidispositivo Opcional: Faça login opcionalmente com o Google para sincronizar perfiis de aeronaves e navlogs entre dispositivos.
+
+Ferramenta de planejamento suplementar apenas. Verifique sempre o desempenho em relação ao POH oficial da sua aeronave e briefings meteorológicos oficiais.

@@ -1,0 +1,17 @@
+WindE6B est un calculateur de vol E6B hors ligne de précision, un visualiseur de vent traversier de piste à 360 degrés, un calculateur d'altitude-densité ISA et un décodeur METAR/TAF OACI conçu pour les élèves-pilotes, les instructeurs et la navigation VFR/IFR — sans inscription obligatoire et sans publicité.
+
+OUTILS HORS LIGNE PRINCIPAUX (GRATUITS À VIE)
+• Règle circulaire E6B tactile : Faites pivoter la couronne pour régler la route vraie et visualiser en direct le triangle des vitesses, le cap vrai, le cap magnétique, la dérive (WCA), la vitesse sol, le temps de vol (ETE) et la consommation de carburant.
+• Rose des vents de piste 360° : Visualisez les composantes de vent de face, vent arrière et vent traversier gauche/droite avec alertes SAFE, CAUTION et LIMIT.
+• Altitude-densité et altitude-pression ISA : Calculez PA, DA, l'écart ISA et le facteur de distance de décollage en inHg ou hPa et °C ou °F.
+• Clavier aéronautique signé : Clavier numérique ergonomique gérant facilement les températures négatives, la déclinaison magnétique et les décimales.
+• Décodeur METAR et TAF OACI hors ligne : Collez n'importe quel METAR, SPECI ou TAF pour décoder le vent, les rafales, la visibilité, les plafonds nuageux, les badges VFR/MVFR/IFR/LIFR et charger les valeurs dans l'E6B.
+• Widget Glance 4x2 : Gardez la dernière station décodée, sa catégorie de vol, son vent, son calage altimétrique et son altitude-densité sur l'écran d'accueil.
+
+WINDE6B PRO
+• Briefing météo et oral d'examen Gemini 2.5 Flash : Transformez vos chaînes METAR/TAF en alertes de givrage, vent traversier, altitude-densité et questions d'entraînement oral.
+• Export PDF du journal de navigation : Générez des fiches PDF propres prêtes pour la planchette de vol.
+• Plans multi-étapes illimités et profils avion POH personnalisés : Comparez vitesses propres, consommations et limites de vent traversier.
+• Synchronisation cloud Google + Firestore optionnelle : Synchronisez vos profils et journaux sur plusieurs appareils.
+
+Outil d'aide à la planification uniquement. Vérifiez toujours vos calculs avec le manuel de vol (POH) et les bulletins météo officiels.

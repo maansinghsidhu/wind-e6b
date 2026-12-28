@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WindE6B</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Yükselt</string>
+    <string name="a11y_open_settings">Ayarları Aç</string>
+
+    <string name="bay_e6b_wind">E6B Rüzgar</string>
+    <string name="bay_crosswind_da">Yanal Rüzgar</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">Seyir Günlüğü</string>
+
+    <string name="a11y_e6b_canvas">Döner E6B rüzgar üçgeni: True Course %1$d derece, True Heading %2$d derece, Groundspeed %3$d knot</string>
+    <string name="e6b_drag_bezel_hint">True Course\'u döndürmek için halkayı sürükleyin</string>
+    <string name="e6b_wind_exceeds_tas">Rüzgar hızı True Airspeed\'e eşit veya onu aşıyor; seyahat hızını doğrulayın.</string>
+
+    <string name="label_true_heading">TRUE HDG</string>
+    <string name="label_mag_heading">MAG HDG</string>
+    <string name="label_groundspeed">YER HIZI</string>
+    <string name="label_wca">RÜZGAR DÜZELTME</string>
+    <string name="label_ete">ETAP SÜRESİ</string>
+    <string name="label_fuel_req">YAKIT GEREKSİNİMİ</string>
+
+    <string name="input_true_course">True Course (TC)</string>
+    <string name="input_wind_dir">Rüzgar Yönü (Nereden)</string>
+    <string name="input_wind_speed">Rüzgar Hızı</string>
+    <string name="input_tas">True Airspeed (TAS)</string>
+    <string name="input_mag_var">Manyetik Sapma (E- / W+)</string>
+    <string name="input_leg_distance">Etap Mesafesi</string>
+    <string name="input_fuel_burn">Yakıt Tüketim Oranı</string>
+
+    <string name="label_from_ident">ÇIKIŞ ID</string>
+    <string name="label_to_ident">VARIŞ ID</string>
+    <string name="action_add_leg">Seyir Günlüğüne Ekle</string>
+    <string name="action_share">Paylaş</string>
+
+    <string name="a11y_runway_canvas">Pist %1$d pusula gülü: %2$d knot yanal rüzgar, %3$d knot baş rüzgarı bileşeni</string>
+    <string name="rwy_heading_pair">Pist %1$s / %2$s</string>
+    <string name="advisory_safe">GÜVENLİ</string>
+    <string name="advisory_caution">DİKKAT</string>
+    <string name="advisory_limit">SINIR</string>
+
+    <string name="label_crosswind">YANAL RÜZGAR</string>
+    <string name="label_headwind_short">BAŞ RÜZGARI</string>
+    <string name="label_tailwind_short">ARKADAN RÜZGAR</string>
+    <string name="input_runway_number">Aktif Pist</string>
+
+    <string name="section_density_altitude">ISA Yoğunluk &amp; Basınç İrtifası</string>
+    <string name="label_density_alt">YOĞUNLUK İRTİFASI</string>
+    <string name="label_pressure_alt">BASINÇ İRTİFASI</string>
+    <string name="label_isa_deviation">ISA SAPMASI</string>
+    <string name="label_takeoff_factor">KALKIŞ FAKTÖRÜ</string>
+    <string name="input_field_elev">Alan Yüksekliği</string>
+    <string name="input_altimeter">Altimetre Ayarı</string>
+    <string name="input_oat">Dış Hava Sıcaklığı (OAT)</string>
+    <string name="input_dewpoint">Çiy Noktası</string>
+
+    <string name="input_metar_raw">Ham ICAO METAR veya TAF</string>
+    <string name="action_decode_metar">Çevrimdışı Çöz</string>
+    <string name="action_apply_to_e6b">E6B\'ye Yükle</string>
+
+    <string name="label_surface_wind">YÜZEY RÜZGARI</string>
+    <string name="label_visibility">GÖRÜŞ</string>
+    <string name="label_ceiling">TAVAN</string>
+    <string name="label_unlimited">SINIRSIZ</string>
+    <string name="label_temp_dew">SICAKLIK / ÇİY</string>
+    <string name="label_weather_wx">OLAYLAR</string>
+    <string name="label_cloud_layers">BULUT KATMANLARI</string>
+    <string name="label_taf_periods">TAF TAHMİN DÖNEMLERİ</string>
+
+    <string name="ai_briefer_title">Yapay Zeka Uçuş Öncesi Hava Durumu &amp; Sözlü Sınav Çalıştırıcısı</string>
+    <string name="ai_briefer_subtitle">METAR/TAF verilerinizden buzlanma, yanal rüzgar, yoğunluk irtifası risklerini ve DPE sözlü sınav sorularını sentezler.</string>
+    <string name="action_run_ai_briefer">Uçuş Öncesi Brifing Oluştur</string>
+    <string name="action_unlock_ai_briefer">Pro\'da Yapay Zeka Brifingcisini Aç</string>
+
+    <string name="section_navlog_legs">Ülke İçi Seyir Günlüğü</string>
+    <string name="empty_navlog_title">Seyir Günlüğü Etabı Eklenmedi</string>
+    <string name="empty_navlog_body">E6B Rüzgar bölmesinde bir etap çözün veya ilk uçuş segmentinizi çevrimdışı kaydetmek için aşağıya dokunun.</string>
+    <string name="action_delete_leg">Etabı sil</string>
+    <string name="navlog_totals_line">TOPLAM: %1$d NM • %2$d DK • %3$s GAL</string>
+
+    <string name="action_export_csv">CSV Paylaş</string>
+    <string name="action_export_pdf">PDF Brifingi</string>
+    <string name="section_aircraft_profiles">Uçak POH Profilleri</string>
+    <string name="action_add_aircraft">Uçak Ekle</string>
+
+    <string name="dialog_new_aircraft_title">Yeni Uçak POH Profili</string>
+    <string name="field_aircraft_name">Uçak Modeli</string>
+    <string name="field_tail_number">Kuyruk Numarası</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+
+    <string name="paywall_title">WindE6B Pro Kokpit</string>
+    <string name="paywall_subtitle">Tüm temel E6B, yanal rüzgar ve METAR araçları sonsuza kadar çevrimdışı ücretsiz kalır. Çok etaplı planlar, PDF brifingleri, bulut senkronizasyonu ve yapay zeka sözlü hazırlığı için yükseltin.</string>
+    <string name="perk_ai_briefer">Gemini 2.5 Flash METAR/TAF tehlike &amp; DPE sözlü koçu</string>
+    <string name="perk_pdf_navlog">Markalı PDF ülke içi seyir günlüğü brifing sayfaları</string>
+    <string name="perk_multi_leg">Sınırsız çok etaplı uçuş planları &amp; özel POH uçakları</string>
+    <string name="perk_cloud_sync">İsteğe bağlı şifreli Google + Firestore çoklu cihaz senkronizasyonu</string>
+    <string name="paywall_pending_notice">Satın alma işleminiz Google Play onayını bekliyor ve tamamlandığında otomatik olarak etkinleştirilecektir.</string>
+
+    <string name="plan_monthly">Aylık Pro</string>
+    <string name="plan_yearly">Yıllık Pro (En İyi Değer)</string>
+    <string name="plan_lifetime">Ömür Boyu Kilitsiz</string>
+    <string name="action_select_plan">Seç</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="action_close">Kapat</string>
+
+    <string name="qa_pro_preview_title">Çevrimdışı QA Pro Önizlemesi</string>
+    <string name="qa_pro_preview_desc">Kokpit kontrolleri ve QA testleri için Pro özelliklerini çevrimdışı simüle edin.</string>
+
+    <string name="settings_title">Kokpit Ayarları</string>
+    <string name="settings_theme">Gösterge Teması</string>
+    <string name="theme_dark_cockpit">Gece Kokpiti</string>
+    <string name="theme_light_kneeboard">Gündüz Diz Panosu</string>
+    <string name="theme_system">Sistem</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_units">Havacılık Birimleri</string>
+
+    <string name="settings_cloud_sync">İsteğe bağlı Bulut Senkronizasyonu</string>
+    <string name="action_google_signin">Google ile Giriş Yap</string>
+    <string name="action_sync_now">Şimdi Senkronize Et</string>
+    <string name="action_signout">Çıkış Yap</string>
+    <string name="action_export_json">JSON Dışa Aktar</string>
+    <string name="action_import_json">JSON İçe Aktar</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+    <string name="aviation_disclaimer">Yalnızca ek uçuş planlama referansı. Uçuş öncesinde performansı her zaman resmi uçak POH\'nuz ve resmi hava durumu brifinglerinizle doğrulayın.</string>
+
+    <string name="action_clear">Temizle</string>
+    <string name="action_backspace">Geri Sil</string>
+    <string name="action_apply">Uygula</string>
+
+    <string name="widget_description">Son çözülen METAR uçuş kategorisini, yüzey rüzgarını ve yoğunluk irtifasını gösterir.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">Rüzgar %1$s</string>
+    <string name="widget_alt_label">Alt %1$s</string>
+    <string name="widget_da_label">Yoğunluk İrtifası: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B Rüzgar</string>
+    <string name="shortcut_xwind_short">Yanal Rüzgar</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

@@ -1,0 +1,1 @@
+İlk v1.0.0 sürümü: Döner E6B rüzgar üçgeni bezeli, 360° pist yanal rüzgar gülü, ISA yoğunluk irtifası, çevrimdışı METAR/TAF çözücü, Glance 4x2 kokpit widget'ı ve WindE6B Pro AI sözlü sınav çalıştırıcısı &amp; PDF seyir günlüğü dışa aktarımı.

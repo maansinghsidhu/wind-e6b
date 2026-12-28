@@ -1,0 +1,17 @@
+WindE6B is a precision offline E6B flight computer, 360-degree runway crosswind visualizer, ISA density altitude calculator, and ICAO METAR/TAF decoder built for student pilots, CFIs, and general aviation cross-country planning — with zero forced sign-in and zero ads.
+
+CORE OFFLINE TOOLS (FREE FOREVER)
+• Rotary Touch E6B Wind Triangle: Drag the interactive slide-rule bezel to set True Course and inspect live wind-triangle vectors, True Heading, Magnetic Heading, Wind Correction Angle (WCA), Groundspeed, leg ETE, and fuel burn.
+• 360° Runway Crosswind Compass Rose: Visualize headwind, tailwind, and left/right crosswind components on an animated runway rose with SAFE, CAUTION, and LIMIT advisories.
+• ISA Density & Pressure Altitude: Compute Pressure Altitude, Density Altitude, ISA temperature deviation, and estimated takeoff ground-roll factor in inHg or hPa and °C or °F.
+• Aviation Signed Keypad: Fast cockpit-friendly numeric keypad supporting negative temperatures, negative magnetic variation, and decimals without keyboard frustration.
+• Offline ICAO METAR & TAF Decoder: Paste any METAR, SPECI, or TAF to decode wind, gusts, visibility, cloud ceilings, VFR/MVFR/IFR/LIFR category badges, and load conditions directly into E6B.
+• Glance 4x2 Cockpit Quick-Ref Widget: Keep your last decoded station flight category, surface wind, altimeter, and density altitude on your home screen.
+
+WINDE6B PRO UPGRADE
+• Gemini 2.5 Flash Pre-Flight Weather & Checkride Oral Briefer: Turn pasted METAR/TAF reports into icing, crosswind, and density-altitude callouts plus DPE checkride oral prep Q&A.
+• Branded PDF Briefing Export: Generate clean cross-country navlog PDF sheets ready for your kneeboard.
+• Unlimited Multi-Leg Plans & Custom Aircraft POH Profiles: Compare multiple aircraft cruise TAS, burn rates, and crosswind limits.
+• Optional Multi-Device Cloud Sync: Sign in optionally with Google to sync aircraft profiles and navlogs across devices.
+
+Supplemental planning tool only. Always verify performance against your official aircraft POH and official weather briefings.

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Aggiorna</string>
+    <string name="a11y_open_settings">Apri impostazioni</string>
+
+    <string name="bay_e6b_wind">E6B Vento</string>
+    <string name="bay_crosswind_da">Vento al traverso</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">Navlog</string>
+
+    <string name="a11y_e6b_canvas">Computer E6B rotativo per triangolo del vento: Rotta Vera %1$d gradi, Rotta Magnetica %2$d gradi, Velocità al Suolo %3$d nodi</string>
+    <string name="e6b_drag_bezel_hint">Trascina la ghiera per ruotare la Rotta Vera</string>
+    <string name="e6b_wind_exceeds_tas">La velocità del vento è uguale o superiore alla TAS (True Airspeed); verificare la velocità di crociera.</string>
+
+    <string name="label_true_heading">ROTT. VERA</string>
+    <string name="label_mag_heading">ROTT. MAGN</string>
+    <string name="label_groundspeed">VEL. AL SUOLO</string>
+    <string name="label_wca">CORREZ. VENTO</string>
+    <string name="label_ete">ETE TRATTA</string>
+    <string name="label_fuel_req">CARB. RICH.</string>
+
+    <string name="input_true_course">Rotta Vera (TC)</string>
+    <string name="input_wind_dir">Direzione Vento (Da)</string>
+    <string name="input_wind_speed">Velocità Vento</string>
+    <string name="input_tas">Velocità Vera (TAS)</string>
+    <string name="input_mag_var">Declinazione Mag. (E- / W+)</string>
+    <string name="input_leg_distance">Distanza Tratta</string>
+    <string name="input_fuel_burn">Consumo Orario</string>
+
+    <string name="label_from_ident">ID Partenza</string>
+    <string name="label_to_ident">ID Arrivo</string>
+    <string name="action_add_leg">Aggiungi a Navlog</string>
+    <string name="action_share">Condividi</string>
+
+    <string name="a11y_runway_canvas">Rosa dei venti Pista %1$d: %2$d nodi vento al traverso, %3$d nodi componente frontale</string>
+    <string name="rwy_heading_pair">Pista %1$s / %2$s</string>
+    <string name="advisory_safe">SICURO</string>
+    <string name="advisory_caution">ATTENZIONE</string>
+    <string name="advisory_limit">LIMITE</string>
+
+    <string name="label_crosswind">TRAVERSO</string>
+    <string name="label_headwind_short">FRONTE</string>
+    <string name="label_tailwind_short">CODA</string>
+    <string name="input_runway_number">Pista Attiva</string>
+
+    <string name="section_density_altitude">Altitudine di Densità e Pressione ISA</string>
+    <string name="label_density_alt">ALT. DENSITÀ</string>
+    <string name="label_pressure_alt">ALT. PRESSIONE</string>
+    <string name="label_isa_deviation">DEV. ISA</string>
+    <string name="label_takeoff_factor">FATTORE DECOLLO</string>
+    <string name="input_field_elev">Elevazione Campo</string>
+    <string name="input_altimeter">Impostazione Altimetro</string>
+    <string name="input_oat">Temperatura Aria Esterna (OAT)</string>
+    <string name="input_dewpoint">Punto di Rugiada</string>
+
+    <string name="input_metar_raw">METAR o TAF ICAO Grezzo</string>
+    <string name="action_decode_metar">Decodifica Offline</string>
+    <string name="action_apply_to_e6b">Carica su E6B</string>
+
+    <string name="label_surface_wind">VENTO AL SUOLO</string>
+    <string name="label_visibility">VISIBILITÀ</string>
+    <string name="label_ceiling">TETTO NUBI</string>
+    <string name="label_unlimited">ILLIMITATA</string>
+    <string name="label_temp_dew">TEMP / RUGIADA</string>
+    <string name="label_weather_wx">FENOMENI</string>
+    <string name="label_cloud_layers">STRATI NUOSI</string>
+    <string name="label_taf_periods">PERIODI PREVISIONE TAF</string>
+
+    <string name="ai_briefer_title">Briefing meteo pre-volo IA e interrogatore orale</string>
+    <string name="ai_briefer_subtitle">Sintetizza rischi di ghiaccio, vento al traverso, altitudine di densità e domande d\'esame orale DPE dal METAR/TAF.</string>
+    <string name="action_run_ai_briefer">Genera briefing pre-volo</string>
+    <string name="action_unlock_ai_briefer">Sblocca assistente IA in Pro</string>
+
+    <string name="section_navlog_legs">Navigazione Cross-Country</string>
+    <string name="empty_navlog_title">Nessuna tratta aggiunta al navlog</string>
+    <string name="empty_navlog_body">Risolvi una tratta nel modulo E6B Vento o tocca sotto per registrare il primo segmento di volo offline.</string>
+    <string name="action_delete_leg">Elimina tratta</string>
+    <string name="navlog_totals_line">TOTALE: %1$d NM • %2$d MIN • %3$s GAL</string>
+
+    <string name="action_export_csv">Condividi CSV</string>
+    <string name="action_export_pdf">Briefing PDF</string>
+    <string name="section_aircraft_profiles">Profili POH Aeromobile</string>
+    <string name="action_add_aircraft">Aggiungi Aeromobile</string>
+
+    <string name="dialog_new_aircraft_title">Nuovo Profilo POH Aeromobile</string>
+    <string name="field_aircraft_name">Modello Aeromobile</string>
+    <string name="field_tail_number">Marche</string>
+    <string name="action_save">Salva</string>
+    <string name="action_cancel">Annulla</string>
+
+    <string name="paywall_title">Abitacolo WindE6B Pro</string>
+    <string name="paywall_subtitle">Tutti gli strumenti essenziali E6B, vento al traverso e METAR rimangono gratuiti offline per sempre. Aggiorna per piani multi-tratta, briefing PDF, sincronizzazione cloud e preparazione orale IA.</string>
+    <string name="perk_ai_briefer">Assistente e percorsi orali DPE Gemini 2.5 Flash per pericoli METAR/TAF</string>
+    <string name="perk_pdf_navlog">Fogli briefing navlog cross-country in PDF formattato</string>
+    <string name="perk_multi_leg">Piani di volo multi-tratta illimitati e aeromobili POH personalizzati</string>
+    <string name="perk_cloud_sync">Sincronizzazione multi-dispositivo Google + Firestore opzionale e crittografata</string>
+    <string name="paywall_pending_notice">L\'acquisto è in attesa di conferma da Google Play e si attiverà automaticamente non appena completato.</string>
+
+    <string name="plan_monthly">Pro Mensile</string>
+    <string name="plan_yearly">Pro Annuale (Miglior Valore)</string>
+    <string name="plan_lifetime">Sblocco a Vita</string>
+    <string name="action_select_plan">Seleziona</string>
+    <string name="action_restore_purchases">Ripristina Acquisti</string>
+    <string name="action_close">Chiudi</string>
+
+    <string name="qa_pro_preview_title">Anteprima QA Pro Offline</string>
+    <string name="qa_pro_preview_desc">Simula le funzioni Pro offline per controlli in cabina e test QA.</string>
+
+    <string name="settings_title">Impostazioni Cabina</string>
+    <string name="settings_theme">Tema Strumenti</string>
+    <string name="theme_dark_cockpit">Abitacolo Notturno</string>
+    <string name="theme_light_kneeboard">Kneeboard Diurna</string>
+    <string name="theme_system">Sistema</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_units">Unità Aeronautiche</string>
+
+    <string name="settings_cloud_sync">Sincronizzazione Cloud Opzionale</string>
+    <string name="action_google_signin">Accedi con Google</string>
+    <string name="action_sync_now">Sincronizza Ora</string>
+    <string name="action_signout">Esci</string>
+    <string name="action_export_json">Esporta JSON</string>
+    <string name="action_import_json">Importa JSON</string>
+    <string name="action_privacy_policy">Informativa sulla Privacy</string>
+    <string name="aviation_disclaimer">Solo per riferimento di pianificazione di volo supplementare. Verificare sempre le prestazioni con il POH ufficiale del velivolo e i briefing meteorologici ufficiali prima del volo.</string>
+
+    <string name="action_clear">Cancella</string>
+    <string name="action_backspace">Backspace</string>
+    <string name="action_apply">Applica</string>
+
+    <string name="widget_description">Mostra l\'ultima categoria di volo METAR decodificata, vento al suolo e altitudine di densità.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">Vento %1$s</string>
+    <string name="widget_alt_label">Alt %1$s</string>
+    <string name="widget_da_label">Alt Densità: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B Vento</string>
+    <string name="shortcut_xwind_short">Traverso</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

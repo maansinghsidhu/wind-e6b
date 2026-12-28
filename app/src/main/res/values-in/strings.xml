@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">WindE6B</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Tingkatkan</string>
+    <string name="a11y_open_settings">Buka Pengaturan</string>
+
+    <string name="bay_e6b_wind">Angin E6B</string>
+    <string name="bay_crosswind_da">Angin Samping</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">Navlog</string>
+
+    <string name="a11y_e6b_canvas">Segitiga angin E6B putar: True Course %1$d derajat, True Heading %2$d derajat, Groundspeed %3$d knot</string>
+    <string name="e6b_drag_bezel_hint">Seret cincin untuk memutar True Course</string>
+    <string name="e6b_wind_exceeds_tas">Kecepatan angin sama dengan atau melebihi True Airspeed; verifikasi kecepatan jelajah.</string>
+
+    <string name="label_true_heading">TRUE HDG</string>
+    <string name="label_mag_heading">MAG HDG</string>
+    <string name="label_groundspeed">GROUNDSPEED</string>
+    <string name="label_wca">KOREKSI ANGIN</string>
+    <string name="label_ete">ETE LEG</string>
+    <string name="label_fuel_req">BAHAN BAKAR</string>
+
+    <string name="input_true_course">True Course (TC)</string>
+    <string name="input_wind_dir">Arah Angin (Dari)</string>
+    <string name="input_wind_speed">Kecepatan Angin</string>
+    <string name="input_tas">True Airspeed (TAS)</string>
+    <string name="input_mag_var">Variasi Magnetik (E- / W+)</string>
+    <string name="input_leg_distance">Jarak Leg</string>
+    <string name="input_fuel_burn">Konsumsi Bahan Bakar</string>
+
+    <string name="label_from_ident">ID Asal</string>
+    <string name="label_to_ident">ID Tujuan</string>
+    <string name="action_add_leg">Tambah ke Navlog</string>
+    <string name="action_share">Bagikan</string>
+
+    <string name="a11y_runway_canvas">Mawar kompas landasan %1$d: %2$d knot angin samping, %3$d knot komponen angin haluan</string>
+    <string name="rwy_heading_pair">Landasan %1$s / %2$s</string>
+    <string name="advisory_safe">AMAN</string>
+    <string name="advisory_caution">PERHATIAN</string>
+    <string name="advisory_limit">BATAS</string>
+
+    <string name="label_crosswind">ANGIN SAMPING</string>
+    <string name="label_headwind_short">ANGIN HALUAN</string>
+    <string name="label_tailwind_short">ANGIN BELAKANG</string>
+    <string name="input_runway_number">Landasan Aktif</string>
+
+    <string name="section_density_altitude">Ketinggian Kepadatan &amp; Tekanan ISA</string>
+    <string name="label_density_alt">KETINGGIAN KEPADATAN</string>
+    <string name="label_pressure_alt">KETINGGIAN TEKANAN</string>
+    <string name="label_isa_deviation">PENYIMPANGAN ISA</string>
+    <string name="label_takeoff_factor">FAKTOR ROL</string>
+    <string name="input_field_elev">Elevasi Lapangan</string>
+    <string name="input_altimeter">Pengaturan Altimeter</string>
+    <string name="input_oat">Suhu Udara Luar (OAT)</string>
+    <string name="input_dewpoint">Titik Embun</string>
+
+    <string name="input_metar_raw">METAR atau TAF ICAO Mentah</string>
+    <string name="action_decode_metar">Dekode Offline</string>
+    <string name="action_apply_to_e6b">Muat ke E6B</string>
+
+    <string name="label_surface_wind">ANGIN PERMUKAAN</string>
+    <string name="label_visibility">JARAK PANDANG</string>
+    <string name="label_ceiling">LANGIT-LANGIT</string>
+    <string name="label_unlimited">TIDAK TERBATAS</string>
+    <string name="label_temp_dew">SUHU / TITIK EMBUN</string>
+    <string name="label_weather_wx">FENOMENA</string>
+    <string name="label_cloud_layers">LAPISAN AWAN</string>
+    <string name="label_taf_periods">PERIODE PRAKIRAAN TAF</string>
+
+    <string name="ai_briefer_title">Penyuluh Cuaca &amp; Lisan Pra-Penerbangan AI</string>
+    <string name="ai_briefer_subtitle">Mensintesis risiko icing, angin samping, ketinggian kepadatan, dan pertanyaan lisan ujian DPE dari METAR/TAF Anda.</string>
+    <string name="action_run_ai_briefer">Buat Briefing Pra-Penerbangan</string>
+    <string name="action_unlock_ai_briefer">Buka Penyuluh AI di Pro</string>
+
+    <string name="section_navlog_legs">Navlog Lintas Alam</string>
+    <string name="empty_navlog_title">Belum Ada Leg Navlog Ditambahkan</string>
+    <string name="empty_navlog_body">Selesaikan leg di bay Angin E6B atau ketuk di bawah untuk mencatat segmen penerbangan pertama Anda secara offline.</string>
+    <string name="action_delete_leg">Hapus leg</string>
+    <string name="navlog_totals_line">TOTAL: %1$d NM • %2$d MIN • %3$s GAL</string>
+
+    <string name="action_export_csv">Bagikan CSV</string>
+    <string name="action_export_pdf">Briefing PDF</string>
+    <string name="section_aircraft_profiles">Profil POH Pesawat</string>
+    <string name="action_add_aircraft">Tambah Pesawat</string>
+
+    <string name="dialog_new_aircraft_title">Profil POH Pesawat Baru</string>
+    <string name="field_aircraft_name">Model Pesawat</string>
+    <string name="field_tail_number">Nomor Ekor</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+
+    <string name="paywall_title">Kokpit Pro WindE6B</string>
+    <string name="paywall_subtitle">Semua alat inti E6B, angin samping, dan METAR tetap gratis offline selamanya. Tingkatkan untuk rencana multi-leg, briefing PDF, sinkronisasi awan, dan persiapan lisan AI.</string>
+    <string name="perk_ai_briefer">Pelatih lisan DPE &amp; bahaya METAR/TAF Gemini 2.5 Flash</string>
+    <string name="perk_pdf_navlog">Lembar briefing navlog lintas alam PDF bermerek</string>
+    <string name="perk_multi_leg">Rencana penerbangan multi-leg tak terbatas &amp; pesawat POH kustom</string>
+    <string name="perk_cloud_sync">Sinkronisasi multi-perangkat Google + Firestore terenkripsi opsional</string>
+    <string name="paywall_pending_notice">Pembelian Anda sedang menunggu konfirmasi Google Play dan akan aktif secara otomatis setelah selesai.</string>
+
+    <string name="plan_monthly">Pro Bulanan</string>
+    <string name="plan_yearly">Pro Tahunan (Nilai Terbaik)</string>
+    <string name="plan_lifetime">Buka Kunci Seumur Hidup</string>
+    <string name="action_select_plan">Pilih</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="action_close">Tutup</string>
+
+    <string name="qa_pro_preview_title">Pratinjau Pro QA Offline</string>
+    <string name="qa_pro_preview_desc">Simulasikan fitur Pro secara offline untuk pemeriksaan kokpit dan pengujian QA.</string>
+
+    <string name="settings_title">Pengaturan Kokpit</string>
+    <string name="settings_theme">Tema Instrumen</string>
+    <string name="theme_dark_cockpit">Kokpit Malam</string>
+    <string name="theme_light_kneeboard">Papan Lutut Siang</string>
+    <string name="theme_system">Sistem</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_units">Unit Penerbangan</string>
+
+    <string name="settings_cloud_sync">Sinkronisasi Awan Opsional</string>
+    <string name="action_google_signin">Masuk dengan Google</string>
+    <string name="action_sync_now">Sinkronkan Sekarang</string>
+    <string name="action_signout">Keluar</string>
+    <string name="action_export_json">Ekspor JSON</string>
+    <string name="action_import_json">Impor JSON</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
+    <string name="aviation_disclaimer">Referensi perencanaan penerbangan pelengkap saja. Selalu verifikasi kinerja terhadap POH pesawat resmi dan briefing cuaca resmi sebelum penerbangan.</string>
+
+    <string name="action_clear">Hapus</string>
+    <string name="action_backspace">Backspace</string>
+    <string name="action_apply">Terapkan</string>
+
+    <string name="widget_description">Menunjukkan kategori penerbangan METAR, angin permukaan, dan ketinggian kepadatan terakhir yang didekode.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">Angin %1$s</string>
+    <string name="widget_alt_label">Alt %1$s</string>
+    <string name="widget_da_label">Alt Kepadatan: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B Angin</string>
+    <string name="shortcut_xwind_short">Angin Samping</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

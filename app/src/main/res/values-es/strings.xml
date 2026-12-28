@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">Mejorar</string>
+    <string name="a11y_open_settings">Abrir ajustes</string>
+
+    <string name="bay_e6b_wind">Viento E6B</string>
+    <string name="bay_crosswind_da">Viento cruzado</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">Navlog</string>
+
+    <string name="a11y_e6b_canvas">Triángulo de viento E6B giratorio: Riqueza Verdadera %1$d grados, Rumbo Verdadero %2$d grados, Velocidad de suelo %3$d nudos</string>
+    <string name="e6b_drag_bezel_hint">Arrastra el anillo para rotar el rumbo verdadero</string>
+    <string name="e6b_wind_exceeds_tas">La velocidad del viento iguala o supera la velocidad verdadera (TAS); verifica la velocidad de crucero.</string>
+
+    <string name="label_true_heading">HDG VERDADERO</string>
+    <string name="label_mag_heading">HDG MAGNÉTICO</string>
+    <string name="label_groundspeed">VELOCIDAD SUELO</string>
+    <string name="label_wca">CORREC. VIENTO</string>
+    <string name="label_ete">ETE TRAYECTO</string>
+    <string name="label_fuel_req">COMBUSTIBLE REQ</string>
+
+    <string name="input_true_course">Curso Verdadero (TC)</string>
+    <string name="input_wind_dir">Dirección del viento (Desde)</string>
+    <string name="input_wind_speed">Velocidad del viento</string>
+    <string name="input_tas">Velocidad Verdadera (TAS)</string>
+    <string name="input_mag_var">Variación Magnética (E- / W+)</string>
+    <string name="input_leg_distance">Distancia del tramo</string>
+    <string name="input_fuel_burn">Consumo de combustible</string>
+
+    <string name="label_from_ident">Desde ID</string>
+    <string name="label_to_ident">Hacia ID</string>
+    <string name="action_add_leg">Añadir al Navlog</string>
+    <string name="action_share">Compartir</string>
+
+    <string name="a11y_runway_canvas">Rosa de los vientos de pista %1$d: %2$d nudos de viento cruzado, componente de cara de %3$d nudos</string>
+    <string name="rwy_heading_pair">Pista %1$s / %2$s</string>
+    <string name="advisory_safe">SEGURO</string>
+    <string name="advisory_caution">PRECAUCIÓN</string>
+    <string name="advisory_limit">LÍMITE</string>
+
+    <string name="label_crosswind">VIENTO CRUZADO</string>
+    <string name="label_headwind_short">VIENTO DE CARA</string>
+    <string name="label_tailwind_short">VIENTO DE COLA</string>
+    <string name="input_runway_number">Pista Activa</string>
+
+    <string name="section_density_altitude">Altitud de Presión y Densidad ISA</string>
+    <string name="label_density_alt">ALT DENSIDAD</string>
+    <string name="label_pressure_alt">ALT PRESIÓN</string>
+    <string name="label_isa_deviation">DESVIACIÓN ISA</string>
+    <string name="label_takeoff_factor">FACTOR CARRERA</string>
+    <string name="input_field_elev">Elevación del campo</string>
+    <string name="input_altimeter">Calaje del altímetro</string>
+    <string name="input_oat">Temp. Aire Exterior (OAT)</string>
+    <string name="input_dewpoint">Punto de rocío</string>
+
+    <string name="input_metar_raw">METAR ICAO o TAF en bruto</string>
+    <string name="action_decode_metar">Decodificar sin conexión</string>
+    <string name="action_apply_to_e6b">Cargar en E6B</string>
+
+    <string name="label_surface_wind">VIENTO EN SUPERFICIE</string>
+    <string name="label_visibility">VISIBILIDAD</string>
+    <string name="label_ceiling">TECHO DE NUBES</string>
+    <string name="label_unlimited">ILIMITADO</string>
+    <string name="label_temp_dew">TEMP / ROCÍO</string>
+    <string name="label_weather_wx">FENÓMENOS</string>
+    <string name="label_cloud_layers">CAPAS DE NUBES</string>
+    <string name="label_taf_periods">PERÍODOS DE PRONÓSTICO TAF</string>
+
+    <string name="ai_briefer_title">Brieger de Clima Oral e IA Pre-Vuelo</string>
+    <string name="ai_briefer_subtitle">Sintetiza riesgos de formación de hielo, viento cruzado y altitud de densidad, junto con preguntas orales DPE de su METAR/TAF.</string>
+    <string name="action_run_ai_briefer">Generar Briefing Pre-Vuelo</string>
+    <string name="action_unlock_ai_briefer">Desbloquear Briefing IA en Pro</string>
+
+    <string name="section_navlog_legs">Navlog de Travesía</string>
+    <string name="empty_navlog_title">Sin tramos de Navlog añadidos</string>
+    <string name="empty_navlog_body">Resuelva un tramo en la sección de Viento E6B o toque abajo para registrar su primer segmento de vuelo sin conexión.</string>
+    <string name="action_delete_leg">Eliminar tramo</string>
+    <string name="navlog_totals_line">TOTAL: %1$d NM • %2$d MIN • %3$s GAL</string>
+
+    <string name="action_export_csv">Compartir CSV</string>
+    <string name="action_export_pdf">Briefing en PDF</string>
+    <string name="section_aircraft_profiles">Perfiles POH de Aeronaves</string>
+    <string name="action_add_aircraft">Añadir Aeronave</string>
+
+    <string name="dialog_new_aircraft_title">Nuevo Perfil POH de Aeronave</string>
+    <string name="field_aircraft_name">Modelo de Aeronave</string>
+    <string name="field_tail_number">Matrícula</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+
+    <string name="paywall_title">Cabina WindE6B Pro</string>
+    <string name="paywall_subtitle">Todas las herramientas esenciales de E6B, viento cruzado y METAR son gratis sin conexión para siempre. Actualice para planes multitramo, briefings en PDF, sincronización en la nube y preparación oral de IA.</string>
+    <string name="perk_ai_briefer">Entrenador oral DPE y avisos de riesgos METAR/TAF de Gemini 2.5 Flash</string>
+    <string name="perk_pdf_navlog">Hojas de briefing de navlog de travesía en PDF con marca</string>
+    <string name="perk_multi_leg">Planes de vuelo multitramo ilimitados y aeronaves POH personalizadas</string>
+    <string name="perk_cloud_sync">Sincronización multidispositivo opcional y cifrada con Google + Firestore</string>
+    <string name="paywall_pending_notice">Su compra está pendiente de confirmación por Google Play y se activará automáticamente una vez aprobada.</string>
+
+    <string name="plan_monthly">Pro Mensual</string>
+    <string name="plan_yearly">Pro Anual (Mejor valor)</string>
+    <string name="plan_lifetime">Desbloqueo Vitalicio</string>
+    <string name="action_select_plan">Seleccionar</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="action_close">Cerrar</string>
+
+    <string name="qa_pro_preview_title">Vista Previa QA Pro sin Conexión</string>
+    <string name="qa_pro_preview_desc">Simule funciones Pro sin conexión para verificaciones de cabina y pruebas QA.</string>
+
+    <string name="settings_title">Ajustes de Cabina</string>
+    <string name="settings_theme">Tema de Instrumentos</string>
+    <string name="theme_dark_cockpit">Cabina Nocturna</string>
+    <string name="theme_light_kneeboard">Porta-mapas Diurno</string>
+    <string name="theme_system">Sistema</string>
+    <string name="settings_dynamic_color">Color Dinámico Material You</string>
+    <string name="settings_units">Unidades Aeronáuticas</string>
+
+    <string name="settings_cloud_sync">Sincronización en la Nube Opcional</string>
+    <string name="action_google_signin">Iniciar sesión con Google</string>
+    <string name="action_sync_now">Sincronizar Ahora</string>
+    <string name="action_signout">Cerrar Sesión</string>
+    <string name="action_export_json">Exportar JSON</string>
+    <string name="action_import_json">Importar JSON</string>
+    <string name="action_privacy_policy">Política de Privacidad</string>
+    <string name="aviation_disclaimer">Referencia suplementaria para planificación de vuelo únicamente. Verifique siempre el rendimiento contra el POH oficial de su aeronave y briefings meteorológicos oficiales antes del vuelo.</string>
+
+    <string name="action_clear">Borrar</string>
+    <string name="action_backspace">Retroceso</string>
+    <string name="action_apply">Aplicar</string>
+
+    <string name="widget_description">Muestra la categoría de vuelo METAR decodificada, viento en superficie y altitud de densidad.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">Viento %1$s</string>
+    <string name="widget_alt_label">Alt %1$s</string>
+    <string name="widget_da_label">Alt Densidad: %1$d pies</string>
+
+    <string name="shortcut_e6b_short">Viento E6B</string>
+    <string name="shortcut_xwind_short">Viento cruzado</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

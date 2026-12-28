@@ -1,0 +1,1 @@
+Primo rilascio v1.0.0: ghiera E6B per triangolo del vento, rosa dei venti al traverso a 360°, altitudine di densità ISA, decodificatore METAR/TAF offline, widget cabina 4x2 e assistente IA Pro per checkride e export PDF.
