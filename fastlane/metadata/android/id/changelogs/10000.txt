@@ -1,0 +1,1 @@
+Rilis v1.0.0 awal: Bezel segitiga angin E6B putar, mawar angin samping landasan 360°, ketinggian kepadatan ISA, dekoder METAR/TAF offline, widget kokpit Glance 4x2, &amp; penyuluh lisan pemeriksa AI Pro WindE6B &amp; ekspor navlog PDF.

@@ -1,0 +1,1 @@
+Version initiale 1.0.0 : Couronne E6B tactile pour triangle des vents, rose de vent traversier 360°, altitude-densité ISA, décodeur METAR/TAF hors ligne, widget Glance 4x2 et briefing IA Gemini + export PDF Pro.

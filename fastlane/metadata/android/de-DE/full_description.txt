@@ -1,0 +1,17 @@
+WindE6B ist ein präziser offline E6B-Flugcomputer, ein 360-Grad-Seitenwind-Visualisierer, ein ISA-Dichtehöhenrechner und ein ICAO METAR/TAF-Decodierer für Flugschüler, Fluglehrer und die Allgemeine Luftfahrt — ohne Zwangsanmeldung und ohne Werbung.
+
+WICHTIGE OFFLINE-WERKZEUGE (FÜR IMMER KOSTENLOS)
+• Rotierender E6B-Windreieckrechner: Schieben Sie den interaktiven Rechenschieber-Ring, um den rechtweisenden Kurs einzustellen und Live-Windreiecksvektoren, Steuerkurs, Kurs, Windkorrekturwinkel (WCA), Grundgeschwindigkeit, Etappen-ETE und Treibstoffverbrauch zu prüfen.
+• 360° Pisten-Seitenwindkompassrose: Visualisieren Sie Gegenwind, Rückenwind und Seitenwindkomponenten auf einer animierten Pistenrose mit SICHER-, VORSICHT- und GRENZE-Hinweisen.
+• ISA-Druck- & Dichtehöhe: Berechnen Sie Druckhöhe, Dichtehöhe, ISA-Temperaturabweichung und geschätzten Startrollfaktor in inHg oder hPa und °C oder °F.
+• Signierter Luftfahrt-Zahlenblock: Cockpitfreundlicher Ziffernblock mit Unterstützung für negative Temperaturen, negative Missweisung und Dezimalzahlen ohne Frust.
+• Offline ICAO METAR & TAF Decodierer: Fügen Sie beliebige METAR-, SPECI- oder TAF-Daten ein, um Wind, Böen, Sichtweite, Wolkenbasis, VFR/MVFR/IFR/LIFR-Kategoriesymbole zu decodieren und direkt in den E6B zu laden.
+• Glance 4x2 Cockpit-Quick-Ref-Widget: Behalten Sie die Flugkategorie der letzten decodierten Station, Bodenwind, Altimeter und Dichtehöhe auf dem Startbildschirm.
+
+WINDE6B PRO UPGRADE
+• Gemini 2.5 Flash Flugwetter- & Checkride-Mündlich-Briefer: Verwandeln Sie eingefügte METAR/TAF-Berichte in Vereisungs-, Seitenwind- und Dichtehöhenwarnungen sowie mündliche Prüfungsfragen und -antworten (DPE).
+• Branded PDF-Briefing-Export: Erstellen Sie übersichtliche Überland-Navlog-PDF-Bögen für Ihr Kneeboard.
+• Unbegrenzte Mehrfachetappen & benutzerdefinierte POH-Flugzeuge: Vergleichen Sie Reisegeschwindigkeiten, Verbrauchswerte und Seitenwindlimits mehrerer Flugzeuge.
+• Optionaler geräteübergreifender Cloud-Sync: Melden Sie sich optional mit Google an, um Flugzeugprofile und Navlogs geräteübergreifend zu synchronisieren.
+
+Nur ergänzendes Planungswerkzeug. Überprüfen Sie die Leistung vor dem Flug stets anhand des offiziellen Flugzeug-POH und offizieller Wetterbriefings.

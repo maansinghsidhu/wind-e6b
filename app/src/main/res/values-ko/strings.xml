@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">업그레이드</string>
+    <string name="a11y_open_settings">설정 열기</string>
+
+    <string name="bay_e6b_wind">E6B 바람</string>
+    <string name="bay_crosswind_da">측풍</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">항법일지</string>
+
+    <string name="a11y_e6b_canvas">회전식 E6B 바람 삼각형 컴퓨터: 진로 %1$d도, 진방위 %2$d도, 대지속도 %3$d노트</string>
+    <string name="e6b_drag_bezel_hint">베젤을 드래그하여 진로 회전</string>
+    <string name="e6b_wind_exceeds_tas">풍속이 진대기속도(TAS)와 같거나 초과합니다. 순항 속도를 확인하십시오.</string>
+
+    <string name="label_true_heading">진방위</string>
+    <string name="label_mag_heading">자방위</string>
+    <string name="label_groundspeed">대지속도</string>
+    <string name="label_wca">풍압각</string>
+    <string name="label_ete">구간 소요시간</string>
+    <string name="label_fuel_req">소요 연료</string>
+
+    <string name="input_true_course">진로 (TC)</string>
+    <string name="input_wind_dir">풍향 (기준)</string>
+    <string name="input_wind_speed">풍속</string>
+    <string name="input_tas">진대기속도 (TAS)</string>
+    <string name="input_mag_var">자차 (E- / W+)</string>
+    <string name="input_leg_distance">구간 거리</string>
+    <string name="input_fuel_burn">연료 소모율</string>
+
+    <string name="label_from_ident">출발지 ID</string>
+    <string name="label_to_ident">도착지 ID</string>
+    <string name="action_add_leg">항법일지에 추가</string>
+    <string name="action_share">공유</string>
+
+    <string name="a11y_runway_canvas">활주로 %1$d 나침반 장미: 측풍 %2$d노트, 맞바람 성분 %3$d노트</string>
+    <string name="rwy_heading_pair">활주로 %1$s / %2$s</string>
+    <string name="advisory_safe">안전</string>
+    <string name="advisory_caution">주의</string>
+    <string name="advisory_limit">한계</string>
+
+    <string name="label_crosswind">측풍</string>
+    <string name="label_headwind_short">맞바람</string>
+    <string name="label_tailwind_short">뒷바람</string>
+    <string name="input_runway_number">사용 활주로</string>
+
+    <string name="section_density_altitude">ISA 밀도 &amp; 기압 고도</string>
+    <string name="label_density_alt">밀도 고도</string>
+    <string name="label_pressure_alt">기압 고도</string>
+    <string name="label_isa_deviation">ISA 편차</string>
+    <string name="label_takeoff_factor">이륙 롤 계수</string>
+    <string name="input_field_elev">비행장 표고</string>
+    <string name="input_altimeter">고도계 설정</string>
+    <string name="input_oat">외기온도 (OAT)</string>
+    <string name="input_dewpoint">이슬점</string>
+
+    <string name="input_metar_raw">원시 ICAO METAR 또는 TAF</string>
+    <string name="action_decode_metar">오프라인 디코딩</string>
+    <string name="action_apply_to_e6b">E6B에 불러오기</string>
+
+    <string name="label_surface_wind">지표풍</string>
+    <string name="label_visibility">시정</string>
+    <string name="label_ceiling">운고</string>
+    <string name="label_unlimited">무제한</string>
+    <string name="label_temp_dew">온도 / 이슬점</string>
+    <string name="label_weather_wx">기상 현상</string>
+    <string name="label_cloud_layers">구름층</string>
+    <string name="label_taf_periods">TAF 예보 기간</string>
+
+    <string name="ai_briefer_title">AI 비행 전 기상 &amp; 구술 평가 브리퍼</string>
+    <string name="ai_briefer_subtitle">METAR/TAF에서 결빙, 측풍, 밀도 고도 위험 및 DPE 구술 시험 질문을 종합합니다.</string>
+    <string name="action_run_ai_briefer">비행 전 브리핑 생성</string>
+    <string name="action_unlock_ai_briefer">Pro에서 AI 브리퍼 잠금 해제</string>
+
+    <string name="section_navlog_legs">크로스컨트리 항법일지</string>
+    <string name="empty_navlog_title">추가된 항법일지 구간 없음</string>
+    <string name="empty_navlog_body">E6B 바람 모듈에서 구간을 계산하거나 아래를 눌러 첫 번째 비행 세그먼트를 오프라인으로 기록하세요.</string>
+    <string name="action_delete_leg">구간 삭제</string>
+    <string name="navlog_totals_line">합계: %1$d 해리 • %2$d 분 • %3$s 갤런</string>
+
+    <string name="action_export_csv">CSV 공유</string>
+    <string name="action_export_pdf">PDF 브리핑</string>
+    <string name="section_aircraft_profiles">항공기 POH 프로필</string>
+    <string name="action_add_aircraft">항공기 추가</string>
+
+    <string name="dialog_new_aircraft_title">새 항공기 POH 프로필</string>
+    <string name="field_aircraft_name">항공기 모델</string>
+    <string name="field_tail_number">등록번호</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+
+    <string name="paywall_title">WindE6B Pro 콕핏</string>
+    <string name="paywall_subtitle">모든 핵심 E6B, 측풍 및 METAR 도구는 영구적으로 오프라인 무료입니다. 다중 구간 플랜, PDF 브리핑, 클라우드 동기화 및 AI 구술 준비를 위해 업그레이드하세요.</string>
+    <string name="perk_ai_briefer">Gemini 2.5 Flash METAR/TAF 위험 &amp; DPE 구술 코치</string>
+    <string name="perk_pdf_navlog">브랜드가 포함된 PDF 크로스컨트리 항법일지 브리핑 시트</string>
+    <string name="perk_multi_leg">무제한 다중 구간 비행 계획 &amp; 맞춤형 POH 항공기</string>
+    <string name="perk_cloud_sync">선택적 암호화 Google + Firestore 다중 기기 동기화</string>
+    <string name="paywall_pending_notice">구구매가 Google Play 확인 대기 중이며 완료되면 자동으로 활성화됩니다.</string>
+
+    <string name="plan_monthly">월간 Pro</string>
+    <string name="plan_yearly">연간 Pro (최고 가성비)</string>
+    <string name="plan_lifetime">평생 소장</string>
+    <string name="action_select_plan">선택</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="action_close">닫기</string>
+
+    <string name="qa_pro_preview_title">오프라인 QA Pro 미리보기</string>
+    <string name="qa_pro_preview_desc">조종실 점검 및 QA 테스트를 위해 오프라인에서 Pro 기능을 시뮬레이션합니다.</string>
+
+    <string name="settings_title">콕핏 설정</string>
+    <string name="settings_theme">계기 테마</string>
+    <string name="theme_dark_cockpit">야간 콕핏</string>
+    <string name="theme_light_kneeboard">주간 무릎판</string>
+    <string name="theme_system">시스템</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_units">항공 단위</string>
+
+    <string name="settings_cloud_sync">선택적 클라우드 동기화</string>
+    <string name="action_google_signin">Google로 로그인</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="action_signout">로그아웃</string>
+    <string name="action_export_json">JSON 내보내기</string>
+    <string name="action_import_json">JSON 가져오기</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+    <string name="aviation_disclaimer">보조 비행 계획 참고용입니다. 비행 전에 항상 공식 항공기 POH 및 공식 기상 브리핑으로 성능을 확인하십시오.</string>
+
+    <string name="action_clear">지우기</string>
+    <string name="action_backspace">백스페이스</string>
+    <string name="action_apply">적용</string>
+
+    <string name="widget_description">마지막으로 디코딩된 METAR 비행 카테고리, 지표풍 및 밀도 고도를 표시합니다.</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">바람 %1$s</string>
+    <string name="widget_alt_label">고도 %1$s</string>
+    <string name="widget_da_label">밀도 고도: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B 바람</string>
+    <string name="shortcut_xwind_short">측풍</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

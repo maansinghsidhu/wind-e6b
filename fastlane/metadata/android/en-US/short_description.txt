@@ -1,0 +1,1 @@
+Offline E6B wind triangle, 360° runway crosswind rose, DA & METAR/TAF decoder.

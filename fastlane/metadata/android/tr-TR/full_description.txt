@@ -1,0 +1,17 @@
+WindE6B, öğrenci pilotlar, CFI'lar ve genel havacılık ülke içi planlaması için üretilmiş hassas bir çevrimdışı E6B uçuş bilgisayarı, 360 derece pist yanal rüzgar görselleştiricisi, ISA yoğunluk irtifası hesaplayıcısı ve ICAO METAR/TAF çözücüsüdür — sıfır zorunlu oturum açma ve sıfır reklamla.
+
+TEMEL ÇEVRİMDIŞI ARAÇLAR (SONSUZA KADAR ÜCRETSİZ)
+• Döner Dokunmatik E6B Rüzgar Üçgeni: True Course ayarlamak ve canlı vektör rüzgar üçgeni vektörlerini, True Heading, Magnetic Heading, Rüzgar Düzeltme Açısı (WCA), yer hızı, etap ETE ve yakıt tüketimini incelemek için etkileşimli sürgülü cetvel bezelini sürükleyin.
+• 360° Pist Yanal Rüzgar Pusula Gülü: GÜVENLİ, DİKKAT ve SINIR uyarılarıyla animasyonlu bir pist gülü üzerinde baş rüzgarı, arkadan rüzgar ve sol/sağ yanal rüzgar bileşenlerini görselleştirin.
+• ISA Yoğunluk &amp; Basınç İrtifası: inHg veya hPa ve °C veya °F cinsinden Basınç İrtifası, Yoğunluk İrtifası, ISA sıcaklık sapması ve tahmini kalkış yer koşusu faktörünü hesaplayın.
+• Havacılık İmzalı Tuş Takımı: Sıfır altı sıcaklıkları, negatif manyetik sapmayı ve klavye sıkıntısı olmadan ondalıkları destekleyen özel kokpit dostu sayısal tuş takımı.
+• Çevrimdışı ICAO METAR &amp; TAF Çözücü: Rüzgarı, hamleleri, görüşü, bulut tavanlarını, VFR/MVFR/IFR/LIFR kategori rozetlerini çözmek ve koşulları doğrudan E6B'ye yüklemek için herhangi bir METAR, SPECI veya TAF yapıştırın.
+• Glance 4x2 Kokpit Hızlı Başvuru Widget'ı: Son çözülen istasyon uçuş kategorinizi, yüzey rüzgarınızı, altimetrenizi ve yoğunluk irtifaturanızı ana ekranınızda tutun.
+
+WINDE6B PRO YÜKSELTMESİ
+• Gemini 2.5 Flash Uçuş Öncesi Hava Durumu &amp; Sözlü Sınav Çalıştırıcısı: Yapıştırılan METAR/TAF raporlarını buzlanma, yanal rüzgar ve yoğunluk irtifası uyarılarına ve DPE sözlü sınav hazırlık S&amp;C'sine dönüştürün.
+• Markalı PDF Brifing Dışa Aktarımı: Diz panonuz için hazır temiz ülke içi seyir günlüğü PDF sayfaları oluşturun.
+• Sınırsız Çok Etaplı Planlar &amp; Özel Uçak POH Profilleri: Birden fazla uçağın seyir TAS'ını, yakıt sarfiyat oranlarını ve yanal rüzgar limitlerini karşılaştırın.
+• İsteğe bağlı Çoklu Cihaz Bulut Senkronizasyonu: Uçak profillerini ve seyir günlüklerini cihazlar arasında senkronize etmek için Google ile isteğe bağlı olarak oturum açın.
+
+Yalnızca ek planlama aracı. Uçuş öncesinde performansı her zaman resmi uçak POH'nuz ve resmi hava durumu brifinglerinizle doğrulayın.

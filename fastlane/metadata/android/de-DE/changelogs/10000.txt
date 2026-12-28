@@ -1,0 +1,1 @@
+Erstes v1.0.0 Release: Rotierender E6B-Windreieckring, 360° Pisten-Seitenwindrose, ISA-Dichtehöhe, Offline METAR/TAF-Decodierer, Glance 4x2 Cockpit-Widget und WindE6B Pro KI-Checkride-Briefer & PDF-Navlog-Export.

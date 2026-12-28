@@ -1,0 +1,17 @@
+WindE6B è un computer di volo E6B di precisione offline, un visualizzatore di vento al traverso a 360 gradi, un calcolatore di altitudine di densità ISA e un decodificatore METAR/TAF ICAO pensato per studenti piloti, istruttori (CFI) e pianificazione di voli cross-country di aviazione generale, senza login obbligatori e senza pubblicità.
+
+STRUMENTI ESSENZIALI OFFLINE (GRATUITI PER SEMPRE)
+• Computer E6B rotativo per triangolo del vento: trascina la ghiera interattiva per impostare la rotta vera e ispezionare i vettori del vento, rotta vera, rotta magnetica, angolo di correzione vento (WCA), velocità al suolo, ETE e consumo di carburante.
+• Rosa dei venti al traverso a 360°: visualizza vento frontale, in coda e componenti di traverso su una rosa animata con avvisi SICURO, ATTENZIONE e LIMITE.
+• Altitudine di densità e pressione ISA: calcola altitudine di pressione, altitudine di densità, deviazione ISA e fattore stimato di decollo in inHg o hPa e °C o °F.
+• Tastierino numerico aeronautico: tastierino ottimizzato per cabina che supporta temperature negative, declinazione magnetica negativa e decimali.
+• Decodificatore METAR e TAF ICAO offline: decodifica istantaneamente stringhe METAR, SPECI o TAF per vento, raffiche, visibilità, soffitti nuvolosi, categorie VFR/MVFR/IFR/LIFR e carica le condizioni direttamente su E6B.
+• Widget rapido 4x2 per cabina: mantieni l'ultima categoria di stazione decodificata, vento al suolo, altimetro e altitudine di densità direttamente sulla schermata iniziale.
+
+AGGIORNAMENTO WINDE6B PRO
+• Assistente meteo IA pre-volo Gemini 2.5 Flash & domande orali DPE: trasforma i report METAR/TAF in avvisi di ghiaccio, vento al traverso e domande orali per il checkride.
+• Esportazione briefing PDF formattati: genera fogli di navigazione cross-country puliti pronti per la kneeboard.
+• Piani multi-tratta illimitati e profili POH personalizzati: confronta TAS di crociera, consumi e limiti di vento al traverso di più velivoli.
+• Sincronizzazione cloud multi-dispositivo opzionale: accedi con Google per sincronizzare profili e log di volo.
+
+Strumento di pianificazione di volo supplementare. Verificare sempre le prestazioni con il POH ufficiale del velivolo.

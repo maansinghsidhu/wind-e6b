@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_upgrade_pro">アップグレード</string>
+    <string name="a11y_open_settings">設定を開く</string>
+
+    <string name="bay_e6b_wind">E6B 風計算</string>
+    <string name="bay_crosswind_da">横風計算</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">ナブログ</string>
+
+    <string name="a11y_e6b_canvas">回転式E6B風三角形コンピューター: 真方位 %1$d度、真針路 %2$d度、対地速度 %3$dノット</string>
+    <string name="e6b_drag_bezel_hint">ベゼルをドラッグして真方位を回転</string>
+    <string name="e6b_wind_exceeds_tas">風速が真対対気速度（TAS）以上です。巡航速度を確認してください。</string>
+
+    <string name="label_true_heading">真針路</string>
+    <string name="label_mag_heading">磁針路</string>
+    <string name="label_groundspeed">対地速度</string>
+    <string name="label_wca">偏流修正</string>
+    <string name="label_ete">区間所要時間</string>
+    <string name="label_fuel_req">必要燃料</string>
+
+    <string name="input_true_course">真方位 (TC)</string>
+    <string name="input_wind_dir">風向 (方角元)</string>
+    <string name="input_wind_speed">風速</string>
+    <string name="input_tas">真対気速度 (TAS)</string>
+    <string name="input_mag_var">磁気偏差 (E- / W+)</string>
+    <string name="input_leg_distance">区間距離</string>
+    <string name="input_fuel_burn">燃料消費率</string>
+
+    <string name="label_from_ident">出発地ID</string>
+    <string name="label_to_ident">到着地ID</string>
+    <string name="action_add_leg">ナブログに追加</string>
+    <string name="action_share">共有</string>
+
+    <string name="a11y_runway_canvas">滑走路 %1$d コンパスローズ: 横風 %2$dノット、向かい風成分 %3$dノット</string>
+    <string name="rwy_heading_pair">滑走路 %1$s / %2$s</string>
+    <string name="advisory_safe">安全</string>
+    <string name="advisory_caution">注意</string>
+    <string name="advisory_limit">限界</string>
+
+    <string name="label_crosswind">横風</string>
+    <string name="label_headwind_short">向かい風</string>
+    <string name="label_tailwind_short">追い風</string>
+    <string name="input_runway_number">使用滑走路</string>
+
+    <string name="section_density_altitude">ISA 密度高度 &amp; 気圧高度</string>
+    <string name="label_density_alt">密度高度</string>
+    <string name="label_pressure_alt">気圧高度</string>
+    <string name="label_isa_deviation">ISA偏差</string>
+    <string name="label_takeoff_factor">離陸係数</string>
+    <string name="input_field_elev">飛行場標高</string>
+    <string name="input_altimeter">高度計設定</string>
+    <string name="input_oat">外気温度 (OAT)</string>
+    <string name="input_dewpoint">露点温度</string>
+
+    <string name="input_metar_raw">生ICAO METAR または TAF</string>
+    <string name="action_decode_metar">オフラインデコード</string>
+    <string name="action_apply_to_e6b">E6Bに読み込む</string>
+
+    <string name="label_surface_wind">地表風</string>
+    <string name="label_visibility">視程</string>
+    <string name="label_ceiling">雲底</string>
+    <string name="label_unlimited">制限なし</string>
+    <string name="label_temp_dew">温度 / 露点</string>
+    <string name="label_weather_wx">気象現象</string>
+    <string name="label_cloud_layers">雲層</string>
+    <string name="label_taf_periods">TAF予報期間</string>
+
+    <string name="ai_briefer_title">AIフライト前気象 &amp; 口述試験ブリーファー</string>
+    <string name="ai_briefer_subtitle">METAR/TAFから着氷、横風、密度高度のリスクとDPE口述試験の質問を合成します。</string>
+    <string name="action_run_ai_briefer">フライト前ブリーフィングを生成</string>
+    <string name="action_unlock_ai_briefer">ProでAIブリーファーを解除</string>
+
+    <string name="section_navlog_legs">クロスカントリー ナブログ</string>
+    <string name="empty_navlog_title">ナブログの区間がありません</string>
+    <string name="empty_navlog_body">E6B風計算で区間を計算するか、下をタップして最初の飛行セグメントをオフラインで記録してください。</string>
+    <string name="action_delete_leg">区間を削除</string>
+    <string name="navlog_totals_line">合計: %1$d 海里 • %2$d 分 • %3$s ガロン</string>
+
+    <string name="action_export_csv">CSV共有</string>
+    <string name="action_export_pdf">PDFブリーフィング</string>
+    <string name="section_aircraft_profiles">航空機 POH プロファイル</string>
+    <string name="action_add_aircraft">航空機を追加</string>
+
+    <string name="dialog_new_aircraft_title">新しい航空機 POH プロファイル</string>
+    <string name="field_aircraft_name">航空機モデル</string>
+    <string name="field_tail_number">機体番号</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+
+    <string name="paywall_title">WindE6B Pro コックピット</string>
+    <string name="paywall_subtitle">すべての基本E6B、横風、METARツールは永久にオフライン無料でご利用いただけます。複数区間プラン、PDFブリーフィング、クラウド同期、AI口述対策のためにアップグレードしてください。</string>
+    <string name="perk_ai_briefer">Gemini 2.5 Flash METAR/TAF 危険予測 &amp; DPE口述コーチ</string>
+    <string name="perk_pdf_navlog">ブランド付きPDFクロスカントリーナブログブリーフィングシート</string>
+    <string name="perk_multi_leg">無制限の複数区間フライトプラン &amp; カスタムPOH航空機</string>
+    <string name="perk_cloud_sync">オプションの暗号化されたGoogle + Firestoreマルチデバイス同期</string>
+    <string name="paywall_pending_notice">購入はGoogle Playの確認待ちであり、完了次第自動的に有効になります。</string>
+
+    <string name="plan_monthly">月額 Pro</string>
+    <string name="plan_yearly">年額 Pro (ベストバリュー)</string>
+    <string name="plan_lifetime">永続アンロック</string>
+    <string name="action_select_plan">選択</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="action_close">閉じる</string>
+
+    <string name="qa_pro_preview_title">オフラインQA Proプレビュー</string>
+    <string name="qa_pro_preview_desc">コックピットチェックやQAテストのためにPro機能をオフラインでシミュレートします。</string>
+
+    <string name="settings_title">コックピット設定</string>
+    <string name="settings_theme">計器テーマ</string>
+    <string name="theme_dark_cockpit">ナイトコックピット</string>
+    <string name="theme_light_kneeboard">デイライトニーボード</string>
+    <string name="theme_system">システム</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_units">航空単位</string>
+
+    <string name="settings_cloud_sync">オプションのクラウド同期</string>
+    <string name="action_google_signin">Googleでサインイン</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="action_signout">サインアウト</string>
+    <string name="action_export_json">JSONエクスポート</string>
+    <string name="action_import_json">JSONインポート</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
+    <string name="aviation_disclaimer">補足的な飛行計画参考情報のみ。フライト前に必ず公式の航空機POHおよび公式気象ブリーフィングで性能を確認してください。</string>
+
+    <string name="action_clear">クリア</string>
+    <string name="action_backspace">バックスペース</string>
+    <string name="action_apply">適用</string>
+
+    <string name="widget_description">最後にデコードされたMETAR飛行カテゴリ、地表風、密度高度を表示します。</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">風 %1$s</string>
+    <string name="widget_alt_label">高度 %1$s</string>
+    <string name="widget_da_label">密度高度: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">E6B風</string>
+    <string name="shortcut_xwind_short">横風</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_e6b"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_compass"
+        android:shortcutShortLabel="@string/shortcut_e6b_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.winde6b.MainActivity"
+            android:targetPackage="com.northfield.winde6b">
+            <extra android:name="extra_bay" android:value="E6B_WIND" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_xwind"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_compass"
+        android:shortcutShortLabel="@string/shortcut_xwind_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.winde6b.MainActivity"
+            android:targetPackage="com.northfield.winde6b">
+            <extra android:name="extra_bay" android:value="CROSSWIND_DA" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_metar"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_compass"
+        android:shortcutShortLabel="@string/shortcut_metar_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.winde6b.MainActivity"
+            android:targetPackage="com.northfield.winde6b">
+            <extra android:name="extra_bay" android:value="METAR_TAF" />
+        </intent>
+    </shortcut>
+</shortcuts>

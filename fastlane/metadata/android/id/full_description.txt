@@ -1,0 +1,17 @@
+WindE6B adalah komputer penerbangan E6B offline presisi, visualisator angin samping landasan 360 derajat, kalkulator ketinggian kepadatan ISA, dan dekoder METAR/TAF ICAO yang dibuat untuk pilot pelajar, CFI, dan perencanaan lintas alam penerbangan umum — dengan nol masuk paksa dan nol iklan.
+
+ALAT OFFLINE UTAMA (GRATIS SELAMANYA)
+• Segitiga Angin E6B Sentuh Putar: Seret bezel aturan geser interaktif untuk mengatur True Course dan memeriksa vektor segitiga angin langsung, True Heading, Magnetic Heading, Sudut Koreksi Angin (WCA), Groundspeed, ETE leg, dan konsumsi bahan bakar.
+• Mawar Kompas Angin Samping Landasan 360°: Visualisasikan komponen angin haluan, angin belakang, dan angin samping kiri/kanan pada mawar landasan animasi dengan penasihat AMAN, PERHATIAN, dan BATAS.
+• Ketinggian Kepadatan &amp; Tekanan ISA: Hitung Ketinggian Tekanan, Ketinggian Kepadatan, penyimpangan suhu ISA, dan perkiraan faktor guliran darat lepas landas dalam inHg atau hPa dan °C atau °F.
+• Keypad Bertanda Penerbangan: Keypad numerik ramah kokpit khusus yang mendukung suhu negatif, variasi magnetik negatif, dan desimal tanpa frustrasi keyboard.
+• Dekoder METAR &amp; TAF ICAO Offline: Tempel METAR, SPECI, atau TAF apa pun untuk mendekode angin, embusan, jarak pandang, langit-langit awan, lencana kategori VFR/MVFR/IFR/LIFR, dan memuat kondisi langsung ke E6B.
+• Widget Referensi Cepat Kokpit Glance 4x2: Simpan kategori penerbangan stasiun yang terakhir didekode, angin permukaan, altimeter, dan ketinggian kepadatan di layar beranda Anda.
+
+PENINGKATAN WINDE6B PRO
+• Penyuluh Cuaca &amp; Lisan Pemeriksaan DPE Gemini 2.5 Flash: Ubah laporan METAR/TAF yang ditempel menjadi panggilan icing, angin samping, dan ketinggian kepadatan ditambah Tanya Jawab persiapan lisan pemeriksaan DPE.
+• Ekspor Briefing PDF Bermerek: Buat lembar PDF navlog lintas alam yang bersih dan siap untuk papan lutut Anda.
+• Rencana Multi-Leg Tak Terbatas &amp; Profil POH Pesawat Kustom: Bandingkan beberapa TAS jelajah pesawat, tingkat pembakaran, dan batas angin samping.
+• Sinkronisasi Awan Multi-Perangkat Opsional: Masuk secara opsional dengan Google untuk menyinkronkan profil pesawat dan navlog di berbagai perangkat.
+
+Alat perencanaan pelengkap saja. Selalu verifikasi kinerja terhadap POH pesawat resmi dan briefing cuaca resmi.

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge_pro_active">प्रो</string>
+    <string name="badge_upgrade_pro">अपग्रेड</string>
+    <string name="a11y_open_settings">सेटिंग्स खोलें</string>
+
+    <string name="bay_e6b_wind">E6B पवन</string>
+    <string name="bay_crosswind_da">क्रॉसविंड</string>
+    <string name="bay_metar_taf">METAR</string>
+    <string name="bay_navlog">नैवलॉग</string>
+
+    <string name="a11y_e6b_canvas">रोटरी E6B पवन त्रिभुज: ट्रू कोर्स %1$d डिग्री, ट्रू हेडिंग %2$d डिग्री, ग्राउंडस्पीड %3$d नॉट्स</string>
+    <string name="e6b_drag_bezel_hint">ट्रू कोर्स घुमाने के लिए रिंग खींचें</string>
+    <string name="e6b_wind_exceeds_tas">हवा की गति ट्रू एयरस्पीड से अधिक या बराबर है; क्रूज़ गति जांचें।</string>
+
+    <string name="label_true_heading">ट्रू हेडिंग</string>
+    <string name="label_mag_heading">मैग हेडिंग</string>
+    <string name="label_groundspeed">ग्राउंडस्पीड</string>
+    <string name="label_wca">विंड सुधार</string>
+    <string name="label_ete">लेग समय</string>
+    <string name="label_fuel_req">ईंधन</string>
+
+    <string name="input_true_course">ट्रू कोर्स (TC)</string>
+    <string name="input_wind_dir">हवा की दिशा (से)</string>
+    <string name="input_wind_speed">हवा की गति</string>
+    <string name="input_tas">ट्रू एयरस्पीड (TAS)</string>
+    <string name="input_mag_var">चुंबकीय विचलन (E- / W+)</string>
+    <string name="input_leg_distance">लेग दूरी</string>
+    <string name="input_fuel_burn">ईंधन खपत दर</string>
+
+    <string name="label_from_ident">प्रस्थान कोड</string>
+    <string name="label_to_ident">गंतव्य कोड</string>
+    <string name="action_add_leg">नैवलॉग में जोड़ें</string>
+    <string name="action_share">साझा करें</string>
+
+    <string name="a11y_runway_canvas">रनवे %1$d कम्पास रोज़: %2$d नॉट्स क्रॉसविंड, %3$d नॉट्स हेडविंड घटक</string>
+    <string name="rwy_heading_pair">रनवे %1$s / %2$s</string>
+    <string name="advisory_safe">सुरक्षित</string>
+    <string name="advisory_caution">सावधानी</string>
+    <string name="advisory_limit">सीमा पार</string>
+
+    <string name="label_crosswind">क्रॉसविंड</string>
+    <string name="label_headwind_short">हेडविंड</string>
+    <string name="label_tailwind_short">टेलविंड</string>
+    <string name="input_runway_number">सक्रिय रनवे</string>
+
+    <string name="section_density_altitude">ISA डेंसिटी और प्रेशर ऊंचाई</string>
+    <string name="label_density_alt">डेंसिटी ALT</string>
+    <string name="label_pressure_alt">प्रेशर ALT</string>
+    <string name="label_isa_deviation">ISA अंतर</string>
+    <string name="label_takeoff_factor">रोल गुणक</string>
+    <string name="input_field_elev">फील्ड ऊंचाई</string>
+    <string name="input_altimeter">अल्टीमीटर सेटिंग</string>
+    <string name="input_oat">बाहरी वायु तापमान (OAT)</string>
+    <string name="input_dewpoint">ड्यूप्वाइंट</string>
+
+    <string name="input_metar_raw">कच्चा ICAO METAR या TAF</string>
+    <string name="action_decode_metar">ऑफ़लाइन डिकोड करें</string>
+    <string name="action_apply_to_e6b">E6B में लोड करें</string>
+
+    <string name="label_surface_wind">सतही हवा</string>
+    <string name="label_visibility">दृश्यता</string>
+    <string name="label_ceiling">बादल छत</string>
+    <string name="label_unlimited">असीमित</string>
+    <string name="label_temp_dew">तापमान / ड्यू</string>
+    <string name="label_weather_wx">मौसम संकेत</string>
+    <string name="label_cloud_layers">बादल स्तर</string>
+    <string name="label_taf_periods">TAF पूर्वानुमान अवधि</string>
+
+    <string name="ai_briefer_title">AI प्री-फ़्लाइट मौसम और मौखिक ब्रीफ़र</string>
+    <string name="ai_briefer_subtitle">आपके METAR/TAF से आइसिंग, क्रॉसविंड, डेंसिटी ऊंचाई जोखिम और चेकराइड मौखिक प्रश्न तैयार करता है।</string>
+    <string name="action_run_ai_briefer">प्री-फ़्लाइट ब्रीफ़िंग बनाएं</string>
+    <string name="action_unlock_ai_briefer">Pro में AI ब्रीफ़र अनलॉक करें</string>
+
+    <string name="section_navlog_legs">क्रॉस-कंट्री नैवलॉग</string>
+    <string name="empty_navlog_title">कोई नैवलॉग लेग नहीं</string>
+    <string name="empty_navlog_body">अपना पहला उड़ान खंड ऑफ़लाइन सहेजने के लिए E6B में लेग हल करें या नीचे टैप करें।</string>
+    <string name="action_delete_leg">लेग हटाएं</string>
+    <string name="navlog_totals_line">कुल: %1$d NM • %2$d MIN • %3$s GAL</string>
+
+    <string name="action_export_csv">CSV साझा करें</string>
+    <string name="action_export_pdf">PDF ब्रीफ़िंग</string>
+    <string name="section_aircraft_profiles">विमान POH प्रोफ़ाइल</string>
+    <string name="action_add_aircraft">विमान जोड़ें</string>
+
+    <string name="dialog_new_aircraft_title">नई विमान POH प्रोफ़ाइल</string>
+    <string name="field_aircraft_name">विमान मॉडल</string>
+    <string name="field_tail_number">टेल नंबर</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+
+    <string name="paywall_title">WindE6B Pro कॉकपिट</string>
+    <string name="paywall_subtitle">मुख्य E6B, क्रॉसविंड और METAR टूल हमेशा ऑफ़लाइन मुफ़्त रहेंगे। मल्टी-लेग प्लान, PDF ब्रीफ़िंग, क्लाउड सिंक और AI कोच के लिए अपग्रेड करें।</string>
+    <string name="perk_ai_briefer">Gemini 2.5 Flash METAR/TAF जोखिम और चेकराइड कोच</string>
+    <string name="perk_pdf_navlog">नीबोर्ड के लिए ब्रांडेड PDF क्रॉस-कंट्री नैवलॉग शीट</string>
+    <string name="perk_multi_leg">असीमित मल्टी-लेग प्लान और कस्टम POH विमान</string>
+    <string name="perk_cloud_sync">वैकल्पिक एन्क्रिप्टेड Google + Firestore मल्टी-डिवाइस सिंक</string>
+    <string name="paywall_pending_notice">आपकी खरीद Google Play की पुष्टि की प्रतीक्षा कर रही है और स्वीकृति के बाद सक्रिय हो जाएगी।</string>
+
+    <string name="plan_monthly">मासिक Pro</string>
+    <string name="plan_yearly">वार्षिक Pro (सर्वोत्तम मूल्य)</string>
+    <string name="plan_lifetime">आजीवन अनलॉक</string>
+    <string name="action_select_plan">चुनें</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="action_close">बंद करें</string>
+
+    <string name="qa_pro_preview_title">ऑफ़लाइन QA Pro पूर्वावलोकन</string>
+    <string name="qa_pro_preview_desc">कॉकपिट जांच और QA परीक्षण के लिए ऑफ़लाइन Pro सुविधाओं का पूर्वावलोकन करें।</string>
+
+    <string name="settings_title">कॉकपिट सेटिंग्स</string>
+    <string name="settings_theme">इंस्ट्रूमेंट थीम</string>
+    <string name="theme_dark_cockpit">नाइट कॉकपिट</string>
+    <string name="theme_light_kneeboard">डेलाइट नीबोर्ड</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="settings_dynamic_color">Material You डायनामिक रंग</string>
+    <string name="settings_units">विमानन इकाइयाँ</string>
+
+    <string name="settings_cloud_sync">वैकल्पिक क्लाउड सिंक</string>
+    <string name="action_google_signin">Google से साइन इन करें</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="action_signout">साइन आउट</string>
+    <string name="action_export_json">JSON निर्यात करें</string>
+    <string name="action_import_json">JSON आयात करें</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+    <string name="aviation_disclaimer">केवल सहायक उड़ान योजना संदर्भ। उड़ान से पहले हमेशा अपने आधिकारिक विमान POH और मौसम ब्रीफ़िंग से पुष्टि करें।</string>
+
+    <string name="action_clear">साफ़ करें</string>
+    <string name="action_backspace">बैकस्पेस</string>
+    <string name="action_apply">लागू करें</string>
+
+    <string name="widget_description">अंतिम डिकोड किए गए METAR की उड़ान श्रेणी, सतही हवा और डेंसिटी ऊंचाई दिखाता है।</string>
+    <string name="widget_title">WindE6B</string>
+    <string name="widget_wind_label">हवा %1$s</string>
+    <string name="widget_alt_label">अल्टीमीटर %1$s</string>
+    <string name="widget_da_label">डेंसिटी ऊंचाई: %1$d ft</string>
+
+    <string name="shortcut_e6b_short">विंड E6B</string>
+    <string name="shortcut_xwind_short">क्रॉसविंड</string>
+    <string name="shortcut_metar_short">METAR</string>
+</resources>

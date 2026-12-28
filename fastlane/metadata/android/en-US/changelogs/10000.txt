@@ -1,0 +1,1 @@
+Initial v1.0.0 release: Rotary E6B wind-triangle bezel, 360° runway crosswind rose, ISA density altitude, offline METAR/TAF decoder, Glance 4x2 cockpit widget, and WindE6B Pro AI checkride briefer & PDF navlog export.
